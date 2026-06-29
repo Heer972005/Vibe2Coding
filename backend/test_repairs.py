@@ -194,6 +194,42 @@ def test_repairs_and_assignment_flow():
     assert tasks[0]["issue"]["title"] == "Garbage dump accumulation"
     print(f"List Tasks: repair-team-3 task query returned {len(tasks)} task(s)")
 
+    # 8. AI Verification Flow
+    # Unauthorized citizen user should be blocked (403)
+    res_verify_unauth = client.post(
+        f"/api/repairs/{repair_id_1}/verify",
+        headers=headers_citizen
+    )
+    assert res_verify_unauth.status_code == 403
+
+    # Authorized crew user should succeed (200)
+    res_verify = client.post(
+        f"/api/repairs/{repair_id_1}/verify",
+        headers=headers_team1
+    )
+    assert res_verify.status_code == 200
+    verify_data = res_verify.json()
+    assert "status" in verify_data
+    assert "feedback" in verify_data
+    assert "confidence" in verify_data
+    assert verify_data["status"] == "fixed"
+    print(f"AI Verification API: Completed with status '{verify_data['status']}'")
+
+    # Verify field updates on repair task object
+    res_get_repair = client.get(f"/api/repairs/{repair_id_1}", headers=headers_team1)
+    assert res_get_repair.status_code == 200
+    repair_obj = res_get_repair.json()
+    assert "verificationResult" in repair_obj
+    assert repair_obj["verificationResult"]["status"] == "fixed"
+
+    # Verify field sync on issue object
+    res_get_issue = client.get(f"/api/issues/{created_issue_ids[0]}")
+    assert res_get_issue.status_code == 200
+    issue_obj = res_get_issue.json()
+    assert "verificationResult" in issue_obj
+    assert issue_obj["verificationResult"]["status"] == "fixed"
+    print("AI Verification Sync: Verified on issue and repair stores.")
+
 if __name__ == "__main__":
     print("Running Repairs & Assignment Integration Tests...")
     test_repairs_and_assignment_flow()

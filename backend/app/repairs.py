@@ -533,3 +533,131 @@ async def list_repair_teams(
     from app.services.assignment_service import get_repair_teams
     return get_repair_teams()
 
+
+@router.get("/repairs/{id}", response_model=Dict[str, Any])
+async def get_repair(
+    id: str,
+    current_user: Dict[str, Any] = Depends(get_current_user)
+):
+    """
+    Returns details of a single repair task.
+    Accessible to authority users and the assigned repair team.
+    """
+    repairs_db = get_repairs_db()
+    repair = None
+    if IS_MOCK_MODE:
+        repair = repairs_db.get_repair(id)
+    else:
+        try:
+            doc = repairs_db.collection("repairs").document(id).get()
+            repair = doc.to_dict() if doc.exists else None
+        except Exception as e:
+            raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
+
+    if not repair:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Repair task '{id}' not found.")
+
+    user_role = current_user.get("role")
+    if user_role not in ["authority"] and repair.get("assignedTeamId") != current_user["uid"]:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied.")
+
+    return repair
+
+
+@router.post("/repairs/{id}/verify", response_model=Dict[str, Any])
+async def verify_repair_task(
+    id: str,
+    current_user: Dict[str, Any] = Depends(get_current_user)
+):
+    """
+    Runs AI verification on a completed repair by comparing before/after images.
+    Accessible to authority users and the assigned repair team.
+    Persists verificationResult on the repair record and the linked issue record.
+    """
+    from app.services.repair_verification_service import verify_repair
+
+    repairs_db = get_repairs_db()
+    issues_db = get_issues_db()
+
+    # 1. Fetch repair
+    repair = None
+    if IS_MOCK_MODE:
+        repair = repairs_db.get_repair(id)
+    else:
+        try:
+            doc = repairs_db.collection("repairs").document(id).get()
+            repair = doc.to_dict() if doc.exists else None
+        except Exception as e:
+            raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
+
+    if not repair:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Repair task '{id}' not found.")
+
+    # 2. Guard: must be completed
+    if repair.get("status") != "completed":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Verification can only be run on completed repair tasks."
+        )
+
+    # 3. Guard: authority or assigned team only
+    user_role = current_user.get("role")
+    if user_role not in ["authority"] and repair.get("assignedTeamId") != current_user["uid"]:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Access denied. Only the assigned repair team or an authority officer can verify this repair."
+        )
+
+    # 4. Run AI verification
+    result = verify_repair(
+        before_image=repair.get("beforeImage") or "",
+        after_image=repair.get("afterImage") or ""
+    )
+
+    # 5. Build and persist verificationResult on repair
+    verification_result = {
+        "status": result["status"],
+        "feedback": result["feedback"],
+        "confidence": result["confidence"],
+        "verifiedAt": datetime.utcnow().isoformat()
+    }
+    repair["verificationResult"] = verification_result
+
+    if IS_MOCK_MODE:
+        repairs_db.save_repair(id, repair)
+    else:
+        try:
+            repairs_db.collection("repairs").document(id).set(repair)
+        except Exception as e:
+            raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
+
+    # 6. Also persist verificationResult on the linked issue record
+    issue_id = repair.get("issueId")
+    if issue_id:
+        issue = None
+        if IS_MOCK_MODE:
+            issue = issues_db.get_issue(issue_id)
+        else:
+            try:
+                doc = issues_db.collection("issues").document(issue_id).get()
+                issue = doc.to_dict() if doc.exists else None
+            except Exception:
+                pass
+
+        if issue:
+            issue["verificationResult"] = verification_result
+            if IS_MOCK_MODE:
+                issues_db.save_issue(issue_id, issue)
+            else:
+                try:
+                    issues_db.collection("issues").document(issue_id).set(issue)
+                except Exception:
+                    pass
+
+    return {
+        "status": result["status"],
+        "feedback": result["feedback"],
+        "confidence": result["confidence"]
+    }
+
+
