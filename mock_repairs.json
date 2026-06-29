@@ -1,0 +1,38 @@
+{
+  "cf53a6c4-f6de-47e8-93ef-64e09a6dabfc": {
+    "id": "cf53a6c4-f6de-47e8-93ef-64e09a6dabfc",
+    "issueId": "3fea97cd-f69d-4f81-aa31-b1a0732937ec",
+    "assignedTeamId": "repair-team-1",
+    "assignedAt": "2026-06-29T09:20:00.196867",
+    "acceptedAt": "2026-06-29T09:20:00.284098",
+    "completedAt": "2026-06-29T09:20:00.622598",
+    "status": "completed",
+    "beforeImage": "http://mock-paths.com/before.jpg",
+    "afterImage": "http://mock-paths.com/after.jpg",
+    "notes": "Pothole filled with concrete."
+  },
+  "e38006d0-238f-43df-a389-77393cc6616b": {
+    "id": "e38006d0-238f-43df-a389-77393cc6616b",
+    "issueId": "f340f7f5-ef0b-4f2b-a8ba-c0f43c1e3386",
+    "assignedTeamId": "repair-team-2",
+    "assignedAt": "2026-06-29T09:20:00.213910",
+    "acceptedAt": null,
+    "completedAt": null,
+    "status": "rejected",
+    "beforeImage": null,
+    "afterImage": null,
+    "notes": ""
+  },
+  "9f01a4fb-9f1c-4ebe-8593-a287d87100f3": {
+    "id": "9f01a4fb-9f1c-4ebe-8593-a287d87100f3",
+    "issueId": "96547269-448a-4b35-a0fa-02a3d43656c6",
+    "assignedTeamId": "repair-team-3",
+    "assignedAt": "2026-06-29T09:20:00.244807",
+    "acceptedAt": null,
+    "completedAt": null,
+    "status": "pending",
+    "beforeImage": null,
+    "afterImage": null,
+    "notes": ""
+  }
+}

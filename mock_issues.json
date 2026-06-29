@@ -1,0 +1,245 @@
+{
+  "0a10a88b-e719-4a96-8242-19f4855f7037": {
+    "id": "0a10a88b-e719-4a96-8242-19f4855f7037",
+    "title": "Broken street lamp near school",
+    "description": "The street lamp at 5th St is completely broken and poses safety risks.",
+    "category": "streetlight_failure",
+    "severity": "medium",
+    "status": "in_progress",
+    "reportedBy": "citizen-uid",
+    "location": {
+      "lat": 12.9716,
+      "lng": 77.5946,
+      "address": "5th St, Block A"
+    },
+    "mediaUrls": [],
+    "verificationScore": 7,
+    "priorityScore": 24.1,
+    "supportedBy": [
+      "authority-uid"
+    ],
+    "votes": 1,
+    "updates": [
+      {
+        "id": "d294486e-2578-4e6a-95e5-8aa46f171aab",
+        "updateText": "Repair crew has been dispatched to look at the street lamp.",
+        "status": "in_progress",
+        "userId": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-29T09:09:01.459472"
+      }
+    ],
+    "reportedAt": "2026-06-29T09:09:01.393595"
+  },
+  "3fea97cd-f69d-4f81-aa31-b1a0732937ec": {
+    "id": "3fea97cd-f69d-4f81-aa31-b1a0732937ec",
+    "title": "Large Pothole near Center",
+    "description": "A very large pothole that blocks traffic.",
+    "category": "pothole",
+    "severity": "medium",
+    "status": "resolved",
+    "reportedBy": "citizen-uid",
+    "location": {
+      "lat": 12.9716,
+      "lng": 77.5946,
+      "address": "Center Street"
+    },
+    "mediaUrls": [
+      "http://mock-paths.com/before.jpg",
+      "http://mock-paths.com/after.jpg"
+    ],
+    "verificationScore": 0,
+    "priorityScore": 20.0,
+    "supportedBy": [],
+    "votes": 0,
+    "updates": [
+      {
+        "id": "444134c8-9505-4275-98c3-2f7807971cc0",
+        "updateText": "Issue assigned to Alpha Repair Crew.",
+        "status": "assigned",
+        "userId": "authority-uid",
+        "userName": "Test Authority",
+        "createdAt": "2026-06-29T09:20:00.196900"
+      },
+      {
+        "id": "c67de5f4-d1ff-42c7-8a66-7f4a5808a561",
+        "updateText": "Assignment accepted by Alpha Repair Crew.",
+        "status": "assigned",
+        "userId": "repair-team-1",
+        "userName": "Alpha Repair Crew",
+        "createdAt": "2026-06-29T09:20:00.298761"
+      },
+      {
+        "id": "ba681d63-d884-4563-83f8-5ec3e1238b46",
+        "updateText": "Repair crew started repair works.",
+        "status": "in_progress",
+        "userId": "repair-team-1",
+        "userName": "Alpha Repair Crew",
+        "createdAt": "2026-06-29T09:20:00.592047"
+      },
+      {
+        "id": "667f5d0f-4e86-45de-abb2-8d8fa8a9a585",
+        "updateText": "Repair completed. Notes: Pothole filled with concrete.",
+        "status": "resolved",
+        "userId": "repair-team-1",
+        "userName": "Alpha Repair Crew",
+        "createdAt": "2026-06-29T09:20:00.641272"
+      }
+    ],
+    "reportedAt": "2026-06-29T09:20:00.112043",
+    "assignedTeamId": "repair-team-1",
+    "assignedTeamName": "Alpha Repair Crew",
+    "repairStatus": "completed",
+    "repairId": "cf53a6c4-f6de-47e8-93ef-64e09a6dabfc"
+  },
+  "f340f7f5-ef0b-4f2b-a8ba-c0f43c1e3386": {
+    "id": "f340f7f5-ef0b-4f2b-a8ba-c0f43c1e3386",
+    "title": "Streetlight failure near Beta",
+    "description": "Entire street is dark.",
+    "category": "streetlight_failure",
+    "severity": "high",
+    "status": "reported",
+    "reportedBy": "citizen-uid",
+    "location": {
+      "lat": 12.961,
+      "lng": 77.584,
+      "address": "South Avenue"
+    },
+    "mediaUrls": [],
+    "verificationScore": 0,
+    "priorityScore": 30.0,
+    "supportedBy": [],
+    "votes": 0,
+    "updates": [
+      {
+        "id": "c803fadd-8d55-497f-ac9d-8a65af209ca4",
+        "updateText": "Issue assigned to Beta Repair Crew.",
+        "status": "assigned",
+        "userId": "authority-uid",
+        "userName": "Test Authority",
+        "createdAt": "2026-06-29T09:20:00.213930"
+      },
+      {
+        "id": "1e6ae345-b40c-4ead-be20-0fbcb1e48709",
+        "updateText": "Assignment rejected by Beta Repair Crew. Issue returned to reported status.",
+        "status": "reported",
+        "userId": "repair-team-2",
+        "userName": "Beta Repair Crew",
+        "createdAt": "2026-06-29T09:20:00.510764"
+      }
+    ],
+    "reportedAt": "2026-06-29T09:20:00.126221",
+    "assignedTeamId": null,
+    "assignedTeamName": null,
+    "repairStatus": "rejected",
+    "repairId": null
+  },
+  "96547269-448a-4b35-a0fa-02a3d43656c6": {
+    "id": "96547269-448a-4b35-a0fa-02a3d43656c6",
+    "title": "Garbage dump accumulation",
+    "description": "Garbage piles near market.",
+    "category": "garbage",
+    "severity": "low",
+    "status": "assigned",
+    "reportedBy": "citizen-uid",
+    "location": {
+      "lat": 12.982,
+      "lng": 77.605,
+      "address": "North Bypass"
+    },
+    "mediaUrls": [],
+    "verificationScore": 0,
+    "priorityScore": 10.0,
+    "supportedBy": [],
+    "votes": 0,
+    "updates": [
+      {
+        "id": "38800b52-9d3e-45b6-b546-ec078d2dc893",
+        "updateText": "Issue assigned to Gamma Repair Crew.",
+        "status": "assigned",
+        "userId": "authority-uid",
+        "userName": "Test Authority",
+        "createdAt": "2026-06-29T09:20:00.244871"
+      }
+    ],
+    "reportedAt": "2026-06-29T09:20:00.140646",
+    "assignedTeamId": "repair-team-3",
+    "assignedTeamName": "Gamma Repair Crew",
+    "repairStatus": "pending",
+    "repairId": "9f01a4fb-9f1c-4ebe-8593-a287d87100f3"
+  },
+  "14400a80-caab-4a66-9551-99070dfe8d0a": {
+    "id": "14400a80-caab-4a66-9551-99070dfe8d0a",
+    "title": "Severely damaged road surface",
+    "description": "Cars are getting damaged.",
+    "category": "damaged_road",
+    "severity": "critical",
+    "status": "reported",
+    "reportedBy": "citizen-uid",
+    "location": {
+      "lat": 12.99,
+      "lng": 77.61,
+      "address": "Highway 45"
+    },
+    "mediaUrls": [],
+    "verificationScore": 0,
+    "priorityScore": 40.0,
+    "supportedBy": [],
+    "votes": 0,
+    "updates": [],
+    "reportedAt": "2026-06-29T09:20:00.154120"
+  },
+  "03c96c4a-cab7-490a-a72b-2d6c64da391f": {
+    "id": "03c96c4a-cab7-490a-a72b-2d6c64da391f",
+    "title": "Water pipeline burst",
+    "description": "Clean drinking water wasted on road.",
+    "category": "water_leakage",
+    "severity": "critical",
+    "status": "reported",
+    "reportedBy": "citizen-uid",
+    "location": {
+      "lat": 12.955,
+      "lng": 77.575,
+      "address": "Pipeline Lane"
+    },
+    "mediaUrls": [],
+    "verificationScore": 0,
+    "priorityScore": 40.0,
+    "supportedBy": [],
+    "votes": 0,
+    "updates": [],
+    "reportedAt": "2026-06-29T09:20:00.169564"
+  },
+  "618f8985-9409-43f5-baee-d294e57c362b": {
+    "id": "618f8985-9409-43f5-baee-d294e57c362b",
+    "title": "Broken street lamp near school",
+    "description": "The street lamp at 5th St is completely broken and poses safety risks.",
+    "category": "streetlight_failure",
+    "severity": "medium",
+    "status": "in_progress",
+    "reportedBy": "citizen-uid",
+    "location": {
+      "lat": 12.9716,
+      "lng": 77.5946,
+      "address": "5th St, Block A"
+    },
+    "mediaUrls": [],
+    "verificationScore": 7,
+    "priorityScore": 24.1,
+    "supportedBy": [
+      "authority-uid"
+    ],
+    "votes": 1,
+    "updates": [
+      {
+        "id": "e6c596c3-fc5c-46f8-a55f-57b93d36591d",
+        "updateText": "Repair crew has been dispatched to look at the street lamp.",
+        "status": "in_progress",
+        "userId": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-29T09:20:17.982768"
+      }
+    ],
+    "reportedAt": "2026-06-29T09:20:17.877797"
+  }
+}

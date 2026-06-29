@@ -1,0 +1,18 @@
+[
+  {
+    "id": "375060ac-818c-4366-85a4-bc0c00e35a8f",
+    "issueId": "0a10a88b-e719-4a96-8242-19f4855f7037",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-29T09:09:01.443916"
+  },
+  {
+    "id": "66dcff96-65bc-4d19-9bd9-a1e2954af4af",
+    "issueId": "618f8985-9409-43f5-baee-d294e57c362b",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-29T09:20:17.957792"
+  }
+]
