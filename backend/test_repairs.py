@@ -4,11 +4,24 @@ from app.db import get_db, get_issues_db, get_repairs_db
 
 client = TestClient(app)
 
+def _clear_test_state():
+    """Wipe issues and repairs stores before each test run to ensure isolation."""
+    issues_db = get_issues_db()
+    repairs_db = get_repairs_db()
+    # Clear all issues
+    for issue_id in list(issues_db._load().keys()):
+        issues_db.delete_issue(issue_id)
+    # Clear all repairs
+    for repair_id in list(repairs_db._load().keys()):
+        repairs_db.delete_repair(repair_id)
+
 def test_repairs_and_assignment_flow():
+    _clear_test_state()
+
     # Setup test authorization headers
     headers_citizen = {"Authorization": "Bearer mock-token:citizen-uid"}
     headers_authority = {"Authorization": "Bearer mock-token:authority-uid"}
-    
+
     # We will log in with repair-team-1, repair-team-2, repair-team-3
     headers_team1 = {"Authorization": "Bearer mock-token:repair-team-1"}
     headers_team2 = {"Authorization": "Bearer mock-token:repair-team-2"}

@@ -6,6 +6,11 @@ from datetime import datetime
 
 logger = logging.getLogger("uvicorn")
 
+# Resolve paths relative to the backend/ directory (parent of app/),
+# so JSON persistence files are always in the same location regardless
+# of the working directory from which uvicorn is started.
+_BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 # Determine if we should run in mock mode
 FIREBASE_PROJECT_ID = os.getenv("FIREBASE_PROJECT_ID")
 MOCK_AUTH = os.getenv("MOCK_AUTH", "false").lower() == "true"
@@ -173,8 +178,8 @@ class MockFirestore:
         self._save(db)
         return user_data
 
-# Instantiate Mock DB
-mock_db = MockFirestore()
+# Instantiate Mock DB (path anchored to backend/)
+mock_db = MockFirestore(os.path.join(_BACKEND_DIR, "mock_db.json"))
 
 class MockIssuesStore:
     """
@@ -226,8 +231,8 @@ class MockIssuesStore:
             return True
         return False
 
-# Instantiate Mock Issues DB
-mock_issues_db = MockIssuesStore()
+# Instantiate Mock Issues DB (path anchored to backend/)
+mock_issues_db = MockIssuesStore(os.path.join(_BACKEND_DIR, "mock_issues.json"))
 
 class MockCommentsStore:
     """
@@ -267,8 +272,8 @@ class MockCommentsStore:
         db = self._load()
         return [c for c in db if c.get("issueId") == issue_id]
 
-# Instantiate Mock Comments DB
-mock_comments_db = MockCommentsStore()
+# Instantiate Mock Comments DB (path anchored to backend/)
+mock_comments_db = MockCommentsStore(os.path.join(_BACKEND_DIR, "mock_comments.json"))
 
 def get_db():
     """
@@ -344,8 +349,8 @@ class MockRepairsStore:
             return True
         return False
 
-# Instantiate Mock Repairs DB
-mock_repairs_db = MockRepairsStore()
+# Instantiate Mock Repairs DB (path anchored to backend/)
+mock_repairs_db = MockRepairsStore(os.path.join(_BACKEND_DIR, "mock_repairs.json"))
 
 def get_repairs_db():
     """

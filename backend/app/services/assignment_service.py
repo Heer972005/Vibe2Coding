@@ -24,17 +24,18 @@ def calculate_haversine_distance(lat1: float, lng1: float, lat2: float, lng2: fl
 def calculate_assignment_scores(issue: Dict[str, Any], team: Dict[str, Any]) -> Tuple[float, float, float, float]:
     """
     Calculates assignment components: distanceScore, expertiseScore, workloadScore, and totalScore.
+    Weights: 40% distance, 40% expertise, 20% workload (max total = 100.0).
     """
-    # 1. Distance Score
+    # 1. Distance Score (max 100)
     issue_loc = issue.get("location", {})
     issue_lat = issue_loc.get("lat")
     issue_lng = issue_loc.get("lng")
-    
+
     team_loc = team.get("location", {})
     team_lat = team_loc.get("lat")
     team_lng = team_loc.get("lng")
-    
-    if (issue_lat is not None and issue_lng is not None and 
+
+    if (issue_lat is not None and issue_lng is not None and
             team_lat is not None and team_lng is not None):
         try:
             distance = calculate_haversine_distance(issue_lat, issue_lng, team_lat, team_lng)
@@ -45,21 +46,22 @@ def calculate_assignment_scores(issue: Dict[str, Any], team: Dict[str, Any]) -> 
     else:
         # Fallback if coordinates are missing
         distance_score = 50.0
-        
-    # 2. Expertise Score
+
+    # 2. Expertise Score (max 100)
     skills = team.get("skills", [])
     category = issue.get("category", "")
     if category in skills:
         expertise_score = 100.0
     else:
-        expertise_score = 0.0
-        
-    # 3. Workload Score
+        expertise_score = 20.0  # Partial credit: team can still handle unknown categories
+
+    # 3. Workload Score (max 100)
     workload = team.get("currentWorkload", 0)
     # Capped workload scoring: start with 100, lose 25 points per active task
     workload_score = max(0.0, 100.0 - (workload * 25.0))
-    
-    total_score = distance_score + expertise_score + workload_score
+
+    # Weighted total: 40% distance + 40% expertise + 20% workload → max = 100.0
+    total_score = (distance_score * 0.4) + (expertise_score * 0.4) + (workload_score * 0.2)
     return round(distance_score, 2), round(expertise_score, 2), round(workload_score, 2), round(total_score, 2)
 
 def get_repair_teams() -> List[Dict[str, Any]]:
