@@ -161,6 +161,7 @@ async def login(request: LoginRequest):
 from app.issues import router as issues_router
 from app.ai import router as ai_router
 from app.repairs import router as repairs_router
+from app.analytics import router as analytics_router
 
 # Demo Role Protected Route
 @app.get("/api/admin-only")
@@ -170,5 +171,6 @@ async def admin_only(current_user: Dict[str, Any] = Depends(require_role("author
 app.include_router(issues_router)
 app.include_router(ai_router)
 app.include_router(repairs_router)
+app.include_router(analytics_router)
 
 
