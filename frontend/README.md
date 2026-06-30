@@ -1,3 +1,7 @@
+documentation:
+https://docs.google.com/document/d/14NPFXaFjlWEnCEdNiAajioZhPm7Lm2BNi0GHu0h72YY/edit?usp=sharing
+
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
