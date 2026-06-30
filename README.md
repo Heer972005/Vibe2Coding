@@ -1,3 +1,6 @@
+documentation:
+https://docs.google.com/document/d/14NPFXaFjlWEnCEdNiAajioZhPm7Lm2BNi0GHu0h72YY/edit?usp=sharing
+
 # Community Hero AI
 
 A production-grade, AI-powered civic operations platform designed to facilitate collaborative community issue reporting, verification, and resolution.
