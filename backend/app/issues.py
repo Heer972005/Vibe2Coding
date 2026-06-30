@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 
 from app.db import IS_MOCK_MODE, get_issues_db, get_comments_db
 from app.auth.dependencies import get_current_user
+from app.gamification import award_reputation_points
 
 router = APIRouter(prefix="/api/issues", tags=["Issues"])
 
@@ -168,6 +169,8 @@ async def create_issue(payload: IssueCreate, current_user: Dict[str, Any] = Depe
             fetched = doc.to_dict()
             if fetched and isinstance(fetched.get("reportedAt"), datetime):
                 fetched["reportedAt"] = fetched["reportedAt"].isoformat()
+            # Award points
+            award_reputation_points(current_user["uid"], 10)
             return fetched or issue_data
         except Exception as e:
             raise HTTPException(
@@ -175,6 +178,7 @@ async def create_issue(payload: IssueCreate, current_user: Dict[str, Any] = Depe
                 detail=f"Failed to save issue to Firestore: {str(e)}"
             )
 
+    award_reputation_points(current_user["uid"], 10)
     return issue_data
 
 @router.get("", response_model=List[Dict[str, Any]])
@@ -374,7 +378,13 @@ async def delete_issue(id: str, current_user: Dict[str, Any] = Depends(get_curre
             detail=f"Issue with ID '{id}' not found."
         )
 
-    # Security Guard: Only creator OR authority can delete
+    # Security Guard: Only creator OR authority can delete. Repair team can never delete.
+    if current_user.get("role") == "repair_team":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Permission denied. Repair teams are not authorized to delete issues."
+        )
+
     is_owner = issue.get("reportedBy") == current_user["uid"]
     is_authority = current_user.get("role") == "authority"
 
@@ -448,6 +458,7 @@ async def support_issue(id: str, current_user: Dict[str, Any] = Depends(get_curr
         except Exception as e:
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
             
+    award_reputation_points(current_user["uid"], 2)
     return issue
 
 @router.delete("/{id}/support", response_model=Dict[str, Any])
@@ -527,6 +538,7 @@ async def add_comment(id: str, payload: CommentCreate, current_user: Dict[str, A
         except Exception as e:
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
             
+    award_reputation_points(current_user["uid"], 1)
     return comment_data
 
 @router.get("/{id}/comments", response_model=List[Dict[str, Any]])

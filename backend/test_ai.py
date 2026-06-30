@@ -46,9 +46,41 @@ def test_ai_analyze_invalid_file_type():
     )
     assert response.status_code == 400
 
+def test_ai_analyze_voice_pothole():
+    response = client.post(
+        "/api/ai/analyze-voice",
+        json={"transcript": "There is a deep road pit and dangerous pothole near the school"}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["category"] == "pothole"
+    assert data["severity"] == "high"
+    assert "pothole" in data["description"].lower()
+
+def test_ai_analyze_voice_garbage():
+    response = client.post(
+        "/api/ai/analyze-voice",
+        json={"transcript": "A huge pile of trash and smelly garbage is overflowing on the corner"}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["category"] == "garbage"
+    assert data["severity"] == "medium"
+    assert "garbage" in data["description"].lower()
+
+def test_ai_analyze_voice_invalid():
+    response = client.post(
+        "/api/ai/analyze-voice",
+        json={"transcript": ""}
+    )
+    assert response.status_code == 400
+
 if __name__ == "__main__":
     print("Running AI endpoint tests...")
     test_ai_analyze_pothole_mock()
     test_ai_analyze_garbage_mock()
     test_ai_analyze_invalid_file_type()
+    test_ai_analyze_voice_pothole()
+    test_ai_analyze_voice_garbage()
+    test_ai_analyze_voice_invalid()
     print("All AI tests passed successfully!")

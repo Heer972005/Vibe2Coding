@@ -16,6 +16,8 @@ export interface UserProfile {
   email: string;
   displayName: string;
   role: "citizen" | "repair_team" | "authority";
+  reputationPoints?: number;
+  badges?: string[];
 }
 
 interface AuthContextType {

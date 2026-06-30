@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
+import { useTranslation } from "@/context/LanguageContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { fetchWithAuth } from "@/lib/api";
 import Link from "next/link";
@@ -71,16 +72,63 @@ interface HeatmapPoint {
   reportedAt: string;
 }
 
+interface PredictiveHotspots {
+  hotspots: {
+    lat: number;
+    lng: number;
+    address: string;
+    issueCount: number;
+    category: string;
+    hotspotScore: number;
+    confidenceScore: number;
+    reasoning: string;
+    severity: string;
+  }[];
+  confidence: number;
+  reasoning: string;
+}
+
+interface PredictiveTrends {
+  seasonalPatterns: {
+    season: string;
+    description: string;
+    riskLevel: string;
+    affectedCategories: string[];
+  }[];
+  risingCategories: {
+    category: string;
+    growthRate: number;
+    trend: string;
+    projectedNextMonth: number;
+  }[];
+  estimatedWorkload: {
+    expectedIssuesNextWeek: number;
+    requiredCrewHours: number;
+    backlogStatus: string;
+  };
+  highestRiskZone: {
+    name: string;
+    lat: number;
+    lng: number;
+    riskScore: number;
+  };
+}
+
+import SaaSLayout from "@/components/SaaSLayout";
+
 export default function AuthorityDashboardPage() {
   return (
     <ProtectedRoute>
-      <AuthorityDashboardContent />
+      <SaaSLayout>
+        <AuthorityDashboardContent />
+      </SaaSLayout>
     </ProtectedRoute>
   );
 }
 
 function AuthorityDashboardContent() {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -89,6 +137,8 @@ function AuthorityDashboardContent() {
   const [issuesData, setIssuesData] = useState<IssuesData | null>(null);
   const [repairsData, setRepairsData] = useState<RepairsData | null>(null);
   const [heatmapPoints, setHeatmapPoints] = useState<HeatmapPoint[]>([]);
+  const [predictiveHotspots, setPredictiveHotspots] = useState<PredictiveHotspots | null>(null);
+  const [predictiveTrends, setPredictiveTrends] = useState<PredictiveTrends | null>(null);
 
   // Filter States for Heatmap
   const [filterCategory, setFilterCategory] = useState("");
@@ -96,46 +146,50 @@ function AuthorityDashboardContent() {
   const [filterStatus, setFilterStatus] = useState("");
   const [filterDateRange, setFilterDateRange] = useState(""); // "", "today", "week", "month"
 
-  const loadData = async () => {
+  const loadData = React.useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const [over, iss, rep, heat] = await Promise.all([
+      const [over, iss, rep, heat, predHotspots, predTrends] = await Promise.all([
         fetchWithAuth("/api/analytics/overview"),
         fetchWithAuth("/api/analytics/issues"),
         fetchWithAuth("/api/analytics/repairs"),
         fetchWithAuth("/api/analytics/heatmap"),
+        fetchWithAuth("/api/predictive/hotspots"),
+        fetchWithAuth("/api/predictive/trends"),
       ]);
       setOverview(over);
       setIssuesData(iss);
       setRepairsData(rep);
       setHeatmapPoints(heat);
+      setPredictiveHotspots(predHotspots);
+      setPredictiveTrends(predTrends);
     } catch (err: unknown) {
       console.error("Error loading analytics data:", err);
       setError("Failed to fetch administrative analytics. Please try again.");
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     if (user?.role === "authority") {
       loadData();
     }
-  }, [user]);
+  }, [user, loadData]);
 
   if (user?.role !== "authority") {
     return (
-      <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col items-center justify-center p-6 text-center">
-        <div className="bg-zinc-900 border border-zinc-800 p-8 rounded-2xl max-w-md shadow-2xl">
+      <div className="min-h-screen bg-[#0F172A] text-slate-100 flex flex-col items-center justify-center p-6 text-center">
+        <div className="bg-slate-900/60 border border-white/5 p-8 rounded-2xl max-w-md shadow-2xl">
           <div className="h-14 w-14 rounded-full bg-rose-500/10 border border-rose-500/25 text-rose-500 flex items-center justify-center mx-auto mb-4 animate-bounce">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
           </div>
           <h1 className="text-xl font-bold text-white mb-2">Access Denied</h1>
-          <p className="text-zinc-400 text-sm mb-6">
-            Only authorized municipal agency officers can access this command center. Your current role is <strong className="capitalize text-zinc-300">{user?.role || "unknown"}</strong>.
+          <p className="text-slate-400 text-sm mb-6">
+            Only authorized municipal agency officers can access this command center. Your current role is <strong className="capitalize text-slate-300">{user?.role || "unknown"}</strong>.
           </p>
           <Link href="/dashboard" className="px-5 py-2.5 bg-zinc-800 border border-zinc-700 hover:bg-zinc-750 text-white font-semibold rounded-xl transition-all">
             Return to Dashboard
@@ -229,75 +283,84 @@ function AuthorityDashboardContent() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col font-sans relative overflow-x-hidden">
-      {/* Glow Rings */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-rose-500/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-violet-600/5 rounded-full blur-[120px] pointer-events-none" />
-
-      {/* Navigation Header */}
-      <header className="border-b border-zinc-900 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/dashboard" className="flex items-center gap-3 hover:opacity-90 transition-opacity">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-rose-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-rose-500/20">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            </div>
-            <span className="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-zinc-300">
-              Community Hero Command
+    <div className="space-y-10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span className="px-3 py-1 rounded-full text-[10px] font-bold tracking-widest bg-rose-500/10 border border-rose-500/20 text-rose-455 uppercase">
+              {t("authority.adminConsole")}
             </span>
-          </Link>
-
-          <div className="flex items-center gap-4">
-            <span className="text-xs bg-rose-500/10 border border-rose-500/20 text-rose-400 font-bold px-3 py-1 rounded-full uppercase tracking-wider hidden sm:inline-block">
-              Municipal Operations Authority
-            </span>
-            <button
-              onClick={loadData}
-              className="p-2 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white rounded-xl transition-all"
-              title="Refresh Analytics"
+            <h1 className="text-3xl font-extrabold mt-3 tracking-tight">
+              {t("authority.title")}
+            </h1>
+            <p className="text-slate-400 text-sm mt-1">
+              {t("authority.subtitle")}
+            </p>
+          </div>
+          
+          <div className="flex items-center gap-3">
+            <Link
+              href="/digital-twin"
+              className="px-4 py-2.5 text-xs font-semibold bg-indigo-500/10 border border-indigo-500/25 hover:bg-indigo-500/20 text-indigo-400 rounded-xl transition-all flex items-center gap-2"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.2" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L16 4m0 13V4m0 0L9 7" />
               </svg>
-            </button>
+              Digital Twin Map
+            </Link>
             <Link
-              href="/dashboard"
-              className="px-4 py-2 text-xs font-semibold bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 rounded-xl transition-all"
+              href="/simulator"
+              className="px-4 py-2.5 text-xs font-semibold bg-rose-500/10 border border-rose-500/25 hover:bg-rose-500/20 text-rose-455 rounded-xl transition-all flex items-center gap-2"
             >
-              Standard Portal
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+              What-If Simulator
             </Link>
           </div>
         </div>
-      </header>
 
-      {/* Main Administrative Dashboard Grid */}
-      <main className="max-w-7xl mx-auto px-6 py-12 flex-grow w-full z-10 space-y-10">
-        <div>
-          <span className="px-3 py-1 rounded-full text-[10px] font-bold tracking-widest bg-rose-500/10 border border-rose-500/20 text-rose-455 uppercase">
-            Administrative Console
-          </span>
-          <h1 className="text-3xl font-extrabold text-white mt-3 tracking-tight">
-            City Analytics Command Center
-          </h1>
-          <p className="text-zinc-450 text-sm mt-1">
-            Real-time geospatial distributions, resolution metrics, and dispatch workloads.
-          </p>
+        {/* Predictive & Simulation Tools Quick Access */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Link href="/digital-twin" className="group p-6 rounded-2xl border border-indigo-500/20 hover:border-indigo-500/40 bg-indigo-950/15 backdrop-blur-sm transition-all duration-300 flex items-center justify-between shadow-[0_0_15px_rgba(99,102,241,0.05)]">
+            <div className="space-y-1">
+              <span className="text-[10px] text-indigo-400 font-bold uppercase tracking-widest">Interactive Telemetry</span>
+              <h2 className="text-lg font-bold group-hover:text-indigo-350 transition-colors">Digital Twin City Map</h2>
+              <p className="text-xs text-slate-400">Monitor active incidents, repair crews, and predicted hotspots live on the map layers.</p>
+            </div>
+            <div className="h-10 w-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center group-hover:bg-indigo-500/20 transition-all">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L16 4m0 13V4m0 0L9 7" />
+              </svg>
+            </div>
+          </Link>
+
+          <Link href="/simulator" className="group p-6 rounded-2xl border border-rose-500/20 hover:border-rose-500/40 bg-rose-950/15 backdrop-blur-sm transition-all duration-300 flex items-center justify-between shadow-[0_0_15px_rgba(244,63,94,0.05)]">
+            <div className="space-y-1">
+              <span className="text-[10px] text-rose-455 font-bold uppercase tracking-widest">Policy Simulation</span>
+              <h2 className="text-lg font-bold group-hover:text-rose-350 transition-colors">What-If Dispatch Simulator</h2>
+              <p className="text-xs text-slate-400">Simulate adding crews, changing budgets, or altering priorities to project future SLAs.</p>
+            </div>
+            <div className="h-10 w-10 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-455 flex items-center justify-center group-hover:bg-rose-500/20 transition-all">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+            </div>
+          </Link>
         </div>
 
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-32 text-zinc-500 gap-3">
+          <div className="flex flex-col items-center justify-center py-32 text-slate-500 gap-3">
             <svg className="animate-spin h-8 w-8 text-rose-500" fill="none" viewBox="0 0 24 24">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
             </svg>
-            <span className="text-xs font-semibold tracking-wider uppercase text-zinc-400">Loading City telemetry...</span>
+            <span className="text-xs font-semibold tracking-wider uppercase text-slate-400">{t("authority.loadingTelemetry")}</span>
           </div>
         ) : error ? (
           <div className="p-6 rounded-2xl bg-rose-500/5 border border-rose-500/10 text-center py-12">
             <p className="text-rose-400 text-sm mb-4">{error}</p>
             <button onClick={loadData} className="px-5 py-2.5 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/20 text-rose-400 font-bold rounded-xl text-xs transition-all">
-              Retry Connection
+              {t("authority.retryConnection")}
             </button>
           </div>
         ) : (
@@ -305,49 +368,197 @@ function AuthorityDashboardContent() {
             {/* 1. KPI CARDS SECTION */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {[
-                { title: "Total Issues", value: overview?.totalIssues, desc: "Cumulative reports filed" },
-                { title: "Open Issues", value: overview?.openIssues, desc: "Pending resolution action", highlight: true },
-                { title: "In Progress", value: overview?.inProgressIssues, desc: "Crews actively dispatched" },
-                { title: "Resolved Issues", value: overview?.resolvedIssues, desc: "Repairs closed & fixed" },
-                { title: "Critical Issues", value: overview?.criticalIssues, desc: "High priority risk factors", alert: (overview?.criticalIssues || 0) > 0 },
-                { title: "Avg Resolution Time", value: overview?.averageResolutionTime ? `${overview.averageResolutionTime}h` : "N/A", desc: "Hours from assign to complete" },
-                { title: "AI Verification Rate", value: overview?.verificationRate ? `${Math.round(overview.verificationRate * 100)}%` : "0%", desc: "Completed repairs verified" },
-                { title: "Active Teams", value: overview?.activeRepairTeams, desc: "Crews in maintenance pool" },
+                { title: t("authority.totalIssues"), value: overview?.totalIssues, desc: t("authority.cumulativeReports") },
+                { title: t("authority.openIssues"), value: overview?.openIssues, desc: t("authority.pendingResolution"), highlight: true },
+                { title: t("authority.inProgress"), value: overview?.inProgressIssues, desc: t("authority.crewsDispatched") },
+                { title: t("authority.resolvedIssues"), value: overview?.resolvedIssues, desc: t("authority.repairsClosed") },
+                { title: t("authority.criticalIssues"), value: overview?.criticalIssues, desc: t("authority.highPriorityRisk"), alert: (overview?.criticalIssues || 0) > 0 },
+                { title: t("authority.avgResTime"), value: overview?.averageResolutionTime ? `${overview.averageResolutionTime}h` : "N/A", desc: t("authority.hoursFromAssign") },
+                { title: t("authority.verificationRate"), value: overview?.verificationRate ? `${Math.round(overview.verificationRate * 100)}%` : "0%", desc: t("authority.completedVerified") },
+                { title: t("authority.activeTeams"), value: overview?.activeRepairTeams, desc: t("authority.activeTeamsPool") },
               ].map((kpi, idx) => (
                 <div
                   key={idx}
-                  className={`p-6 rounded-2xl border transition-all duration-300 hover:border-zinc-700 bg-zinc-900/35 backdrop-blur-sm flex flex-col justify-between ${
+                  className={`p-6 rounded-2xl border transition-all duration-300 hover:border-zinc-700 glass-panel backdrop-blur-sm flex flex-col justify-between ${
                     kpi.alert 
                       ? "border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.05)]" 
                       : kpi.highlight 
                       ? "border-indigo-500/20" 
-                      : "border-zinc-800/80"
+                      : "border-white/5"
                   }`}
                 >
                   <div>
-                    <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">{kpi.title}</span>
+                    <span className="text-[10px] text-500 font-bold uppercase tracking-wider block">{kpi.title}</span>
                     <span className={`text-3xl font-extrabold tracking-tight mt-2 block ${
                       kpi.alert 
                         ? "text-rose-400" 
                         : kpi.highlight 
                         ? "text-indigo-400" 
-                        : "text-white"
+                        : "text-black"
                     }`}>
                       {kpi.value}
                     </span>
                   </div>
-                  <span className="text-[11px] text-zinc-450 mt-3 block border-t border-zinc-900 pt-2.5">{kpi.desc}</span>
+                  <span className="text-[11px] text-400 mt-3 block border-t border-white/5 pt-2.5">{kpi.desc}</span>
                 </div>
               ))}
+            </div>
+
+            {/* PREDICTIVE INSIGHTS SECTION */}
+            <div className="space-y-6 pt-6">
+              <div>
+                <span className="px-3 py-1 rounded-full text-[10px] font-bold tracking-widest bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 uppercase">
+                  Predictive Analysis Engine
+                </span>
+                <h2 className="text-xl font-bold mt-3 tracking-tight">AI Forecasting & Hotspots</h2>
+                <p className="text-slate-500 text-xs">Simulated future workloads, threat vectors, and repetitive issue clustering.</p>
+              </div>
+
+              {/* 3 Forecast Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {/* 1. Expected Issues Next Week */}
+                <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm flex flex-col justify-between">
+                  <div>
+                    <span className="text-[10px] text-indigo-400 font-bold uppercase tracking-wider block">Expected Issues Next Week</span>
+                    <span className="text-4xl font-extrabold tracking-tight mt-2 block">
+                      {predictiveTrends?.estimatedWorkload.expectedIssuesNextWeek ?? "Loading..."}
+                    </span>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-white/5 text-xs text-zinc-455 space-y-1">
+                    <div className="flex justify-between">
+                      <span>Est. Crew Hours:</span>
+                      <span className="font-semibold text-black text-200">{predictiveTrends?.estimatedWorkload.requiredCrewHours ?? 0} hrs</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Backlog Status:</span>
+                      <span className="capitalize font-semibold text-rose-455">{predictiveTrends?.estimatedWorkload.backlogStatus ?? "stable"}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2. Highest Risk Zone */}
+                <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm flex flex-col justify-between">
+                  <div>
+                    <span className="text-[10px] text-amber-500 font-bold uppercase tracking-wider block">Highest Risk Zone</span>
+                    <span className="text-base font-bold tracking-tight mt-2 block line-clamp-2 min-h-[3rem]">
+                      {predictiveTrends?.highestRiskZone.name ?? "Loading..."}
+                    </span>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-white/5 text-xs text-zinc-455 space-y-1">
+                    <div className="flex justify-between">
+                      <span>Risk Score:</span>
+                      <span className="font-bold text-amber-450">{predictiveTrends?.highestRiskZone.riskScore ?? 0} / 10</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Coordinates:</span>
+                      <span className="font-mono text-[10px] text-slate-400 font-bold">
+                        {predictiveTrends?.highestRiskZone.lat ? `${predictiveTrends.highestRiskZone.lat.toFixed(4)}, ${predictiveTrends.highestRiskZone.lng.toFixed(4)}` : "N/A"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 3. Rising Categories */}
+                <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm flex flex-col justify-between">
+                  <div>
+                    <span className="text-[10px] text-rose-455 font-bold uppercase tracking-wider block">Rising Categories</span>
+                    <div className="mt-2 space-y-2">
+                      {predictiveTrends?.risingCategories.slice(0, 3).map((rc, idx) => (
+                        <div key={idx} className="flex justify-between items-center text-xs">
+                          <span className="capitalize font-semibold text-20">{rc.category.replace("_", " ")}</span>
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                            rc.growthRate > 0 
+                              ? "bg-rose-500/10 border-rose-500/20 text-rose-455"
+                              : "bg-emerald-500/10 border-emerald-500/20 text-emerald-455"
+                          }`}>
+                            {rc.growthRate > 0 ? "+" : ""}{rc.growthRate}%
+                          </span>
+                        </div>
+                      )) ?? <span className="text-slate-500">Loading...</span>}
+                    </div>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-white/5 text-[10px] text-zinc-550">
+                    Growth compared to previous 30-day window.
+                  </div>
+                </div>
+              </div>
+
+              {/* Predicted Hotspots Table / List */}
+              <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm space-y-4">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                  <div>
+                    <h3 className="text-sm font-bold uppercase tracking-wider">Predicted Hotspots</h3>
+                    <p className="text-slate-500 text-xs">Engine Confidence: <strong className="text-indigo-400">{predictiveHotspots ? Math.round((predictiveHotspots.confidence) * 100) : 85}%</strong> • {predictiveHotspots?.reasoning}</p>
+                  </div>
+                  <Link
+                    href="/digital-twin"
+                    className="px-3.5 py-1.5 bg-indigo-500/10 border border-indigo-500/20 hover:bg-indigo-500/20 text-indigo-400 text-xs font-semibold rounded-xl transition-all"
+                  >
+                    View on Digital Twin Map
+                  </Link>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-white/5 text-slate-500 font-bold uppercase tracking-wider">
+                        <th className="pb-3">Hotspot Location</th>
+                        <th className="pb-3">Cluster Category</th>
+                        <th className="pb-3">Density Count</th>
+                        <th className="pb-3">Hotspot Score</th>
+                        <th className="pb-3">Confidence</th>
+                        <th className="pb-3">Severity Risk</th>
+                        <th className="pb-3">AI Reasoning</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-zinc-900/50">
+                      {predictiveHotspots?.hotspots.map((hs, idx) => (
+                        <tr key={idx} className="hover:bg-slate-900/60/20 transition-colors">
+                          <td className="py-3 font-semibold text-200">
+                            <Link href={`/digital-twin?lat=${hs.lat}&lng=${hs.lng}`} className="hover:text-indigo-400 transition-colors">
+                              {hs.address}
+                            </Link>
+                          </td>
+                          <td className="py-3 capitalize text-400">{hs.category.replace("_", " ")}</td>
+                          <td className="py-3 font-mono text-300">{hs.issueCount} reports</td>
+                          <td className="py-3 font-mono font-bold text-indigo-400">{hs.hotspotScore}</td>
+                          <td className="py-3 font-mono text-400">{Math.round(hs.confidenceScore * 100)}%</td>
+                          <td className="py-3">
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold border capitalize ${
+                              hs.severity === "critical"
+                                ? "bg-rose-500/10 border-rose-500/20 text-rose-455"
+                                : hs.severity === "high"
+                                ? "bg-orange-500/10 border-orange-500/20 text-orange-455"
+                                : hs.severity === "medium"
+                                ? "bg-amber-500/10 border-amber-500/20 text-amber-455"
+                                : "bg-emerald-500/10 border-emerald-500/20 text-emerald-455"
+                            }`}>
+                              {hs.severity}
+                            </span>
+                          </td>
+                          <td className="py-3 text-slate-400 italic">{hs.reasoning}</td>
+                        </tr>
+                      ))}
+                      {(!predictiveHotspots?.hotspots || predictiveHotspots.hotspots.length === 0) && (
+                        <tr>
+                          <td colSpan={7} className="py-8 text-center text-slate-500 italic">
+                            No active clusters detected in current telemetry.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
 
             {/* 2. CHARTS SECTION */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Category Split Card */}
-              <div className="p-6 rounded-2xl bg-zinc-900/35 border border-zinc-800/80 backdrop-blur-sm space-y-6">
+              <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm space-y-6">
                 <div>
-                  <h3 className="text-sm font-bold text-white uppercase tracking-wider">Issues by Category</h3>
-                  <p className="text-zinc-500 text-xs">Distribution of reported infrastructure failure points.</p>
+                  <h3 className="text-sm font-bold uppercase tracking-wider">{t("authority.issuesByCategory")}</h3>
+                  <p className="text-slate-500 text-xs">{t("authority.distReportedFailure")}</p>
                 </div>
                 <div className="space-y-4">
                   {issuesData &&
@@ -357,9 +568,9 @@ function AuthorityDashboardContent() {
                         <div key={cat} className="space-y-1.5">
                           <div className="flex justify-between text-xs font-semibold">
                             <span className="capitalize text-zinc-350">{cat.replace("_", " ")}</span>
-                            <span className="text-zinc-450">{count} issues ({Math.round(percentage)}%)</span>
+                            <span className="text-zinc-455">{count} issues ({Math.round(percentage)}%)</span>
                           </div>
-                          <div className="h-2 w-full bg-zinc-950 rounded-full overflow-hidden border border-zinc-900">
+                          <div className="h-2 w-full bg-[#0F172A] rounded-full overflow-hidden border border-white/5">
                             <div
                               className="h-full rounded-full bg-gradient-to-r from-rose-500 to-indigo-500 shadow-[0_0_8px_rgba(244,63,94,0.3)] transition-all duration-500"
                               style={{ width: `${percentage}%` }}
@@ -374,10 +585,10 @@ function AuthorityDashboardContent() {
               {/* Severity Split & Creation Trend */}
               <div className="flex flex-col gap-8">
                 {/* Severity Splits */}
-                <div className="p-6 rounded-2xl bg-zinc-900/35 border border-zinc-800/80 backdrop-blur-sm space-y-6">
+                <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm space-y-6">
                   <div>
-                    <h3 className="text-sm font-bold text-white uppercase tracking-wider">Issues by Severity</h3>
-                    <p className="text-zinc-500 text-xs">Dispatch urgency categorizations.</p>
+                    <h3 className="text-sm font-bold uppercase tracking-wider">{t("authority.issuesBySeverity")}</h3>
+                    <p className="text-slate-500 text-xs">{t("authority.dispatchUrgency")}</p>
                   </div>
                   {issuesData && (
                     <div className="flex justify-around items-end h-32 pt-2">
@@ -394,14 +605,14 @@ function AuthorityDashboardContent() {
                             : "from-emerald-500 to-emerald-600 shadow-[0_0_12px_rgba(16,185,129,0.3)]";
                         return (
                           <div key={sev} className="flex flex-col items-center gap-2 w-16">
-                            <span className="text-[10px] font-mono text-zinc-400 font-bold">{count}</span>
-                            <div className="w-6 bg-zinc-950 rounded-t border border-zinc-900 h-20 flex items-end">
+                            <span className="text-[10px] font-mono text-slate-400 font-bold">{count}</span>
+                            <div className="w-6 bg-[#0F172A] rounded-t border border-white/5 h-20 flex items-end">
                               <div
                                 className={`w-full rounded-t bg-gradient-to-t ${colorClass} transition-all duration-500`}
                                 style={{ height: `${heightPercent}%` }}
                               />
                             </div>
-                            <span className="text-[9px] uppercase font-extrabold text-zinc-500 tracking-wider capitalize">{sev}</span>
+                            <span className="text-[9px] uppercase font-extrabold text-slate-500 tracking-wider capitalize">{sev}</span>
                           </div>
                         );
                       })}
@@ -410,10 +621,10 @@ function AuthorityDashboardContent() {
                 </div>
 
                 {/* Creation Trend Line Chart */}
-                <div className="p-6 rounded-2xl bg-zinc-900/35 border border-zinc-800/80 backdrop-blur-sm space-y-4">
+                <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm space-y-4">
                   <div>
-                    <h3 className="text-sm font-bold text-white uppercase tracking-wider">Issue Creation Trend</h3>
-                    <p className="text-zinc-500 text-xs">Number of reported issues daily over the last 14 days.</p>
+                    <h3 className="text-sm font-bold uppercase tracking-wider">{t("authority.issueCreationTrend")}</h3>
+                    <p className="text-slate-500 text-xs">{t("authority.issueTrendSubtitle")}</p>
                   </div>
                   <div className="h-32 flex items-center justify-center">
                     {issuesData &&
@@ -432,10 +643,10 @@ function AuthorityDashboardContent() {
             {/* Additional Trends: Resolution & Verification */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Resolution Trend Chart */}
-              <div className="p-6 rounded-2xl bg-zinc-900/35 border border-zinc-800/80 backdrop-blur-sm space-y-4">
+              <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm space-y-4">
                 <div>
-                  <h3 className="text-sm font-bold text-white uppercase tracking-wider">Resolution Trend</h3>
-                  <p className="text-zinc-500 text-xs">Daily repair completion rates (last 14 days).</p>
+                  <h3 className="text-sm font-bold uppercase tracking-wider">{t("authority.resolutionTrend")}</h3>
+                  <p className="text-slate-500 text-xs">{t("authority.dailyRepairSubtitle")}</p>
                 </div>
                 <div className="h-32 flex items-center justify-center">
                   {repairsData &&
@@ -450,10 +661,10 @@ function AuthorityDashboardContent() {
               </div>
 
               {/* Verification Trend Chart */}
-              <div className="p-6 rounded-2xl bg-zinc-900/35 border border-zinc-800/80 backdrop-blur-sm space-y-4">
+              <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm space-y-4">
                 <div>
-                  <h3 className="text-sm font-bold text-white uppercase tracking-wider">Verification Trend</h3>
-                  <p className="text-zinc-500 text-xs">AI Verification scans conducted on completed repairs.</p>
+                  <h3 className="text-sm font-bold uppercase tracking-wider">{t("authority.verificationTrend")}</h3>
+                  <p className="text-slate-500 text-xs">{t("authority.verificationTrendSubtitle")}</p>
                 </div>
                 <div className="h-32 flex items-center justify-center">
                   {repairsData &&
@@ -469,11 +680,11 @@ function AuthorityDashboardContent() {
             </div>
 
             {/* 3. HEATMAP SECTION */}
-            <div className="p-6 rounded-2xl bg-zinc-900/35 border border-zinc-800/80 backdrop-blur-sm space-y-6">
+            <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm space-y-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-bold text-white uppercase tracking-wider">Heatmap of Issue Density</h3>
-                  <p className="text-zinc-500 text-xs">Geospatial distribution weighting and density clusters.</p>
+                  <h3 className="text-sm font-bold uppercase tracking-wider">{t("authority.heatmapDensity")}</h3>
+                  <p className="text-slate-500 text-xs">{t("authority.heatmapSubtitle")}</p>
                 </div>
 
                 {/* Map Filters Panel */}
@@ -482,9 +693,9 @@ function AuthorityDashboardContent() {
                   <select
                     value={filterCategory}
                     onChange={(e) => setFilterCategory(e.target.value)}
-                    className="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500 transition-colors"
+                    className="bg-[#0F172A] border border-white/5 rounded-xl px-3 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-indigo-500 transition-colors"
                   >
-                    <option value="">All Categories</option>
+                    <option value="">{t("authority.allCategories")}</option>
                     <option value="pothole">Potholes</option>
                     <option value="garbage">Garbage & Waste</option>
                     <option value="water_leakage">Water Leakages</option>
@@ -498,38 +709,38 @@ function AuthorityDashboardContent() {
                   <select
                     value={filterSeverity}
                     onChange={(e) => setFilterSeverity(e.target.value)}
-                    className="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500 transition-colors"
+                    className="bg-[#0F172A] border border-white/5 rounded-xl px-3 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-indigo-500 transition-colors"
                   >
-                    <option value="">All Severities</option>
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
-                    <option value="critical">Critical</option>
+                    <option value="">{t("authority.allSeverities")}</option>
+                    <option value="low">{t("severities.low") || "Low"}</option>
+                    <option value="medium">{t("severities.medium") || "Medium"}</option>
+                    <option value="high">{t("severities.high") || "High"}</option>
+                    <option value="critical">{t("severities.critical") || "Critical"}</option>
                   </select>
 
                   {/* Status Filter */}
                   <select
                     value={filterStatus}
                     onChange={(e) => setFilterStatus(e.target.value)}
-                    className="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500 transition-colors"
+                    className="bg-[#0F172A] border border-white/5 rounded-xl px-3 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-indigo-500 transition-colors"
                   >
-                    <option value="">All Statuses</option>
-                    <option value="reported">Reported</option>
-                    <option value="assigned">Assigned</option>
-                    <option value="in_progress">In Progress</option>
-                    <option value="resolved">Resolved</option>
+                    <option value="">{t("authority.allStatuses")}</option>
+                    <option value="reported">{t("issues.reported") || "Reported"}</option>
+                    <option value="assigned">{t("issues.assigned") || "Assigned"}</option>
+                    <option value="in_progress">{t("issues.in_progress") || "In Progress"}</option>
+                    <option value="resolved">{t("issues.resolved") || "Resolved"}</option>
                   </select>
 
                   {/* Date Filter */}
                   <select
                     value={filterDateRange}
                     onChange={(e) => setFilterDateRange(e.target.value)}
-                    className="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500 transition-colors"
+                    className="bg-[#0F172A] border border-white/5 rounded-xl px-3 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-indigo-500 transition-colors"
                   >
-                    <option value="">All Dates</option>
-                    <option value="today">Today</option>
-                    <option value="week">Past Week</option>
-                    <option value="month">Past Month</option>
+                    <option value="">{t("authority.allDates")}</option>
+                    <option value="today">{t("authority.today")}</option>
+                    <option value="week">{t("authority.pastWeek")}</option>
+                    <option value="month">{t("authority.pastMonth")}</option>
                   </select>
                 </div>
               </div>
@@ -537,23 +748,23 @@ function AuthorityDashboardContent() {
               {/* Leaflet Heatmap container */}
               <div className="relative">
                 <HeatmapView points={filteredPoints} />
-                <div className="absolute bottom-4 left-4 z-10 bg-zinc-950/90 border border-zinc-800 rounded-xl p-3 text-[10px] space-y-1.5 backdrop-blur-md">
-                  <span className="font-bold text-zinc-400 block mb-1">DENSITY INDEX</span>
+                <div className="absolute bottom-4 left-4 z-10 bg-[#0F172A]/90 border border-white/5 rounded-xl p-3 text-[10px] space-y-1.5 backdrop-blur-md">
+                  <span className="font-bold text-slate-400 block mb-1">{t("authority.densityIndex")}</span>
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-[#ef4444]" />
-                    <span className="text-zinc-300">Pothole density</span>
+                    <span className="text-slate-300">{t("authority.potholeDensity")}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-[#eab308]" />
-                    <span className="text-zinc-300">Garbage accumulation</span>
+                    <span className="text-slate-300">{t("authority.garbageDensity")}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-[#3b82f6]" />
-                    <span className="text-zinc-300">Water main leak</span>
+                    <span className="text-slate-300">{t("authority.waterDensity")}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-[#a855f7]" />
-                    <span className="text-zinc-300">Streetlight failures</span>
+                    <span className="text-slate-300">{t("authority.streetlightDensity")}</span>
                   </div>
                 </div>
               </div>
@@ -562,29 +773,29 @@ function AuthorityDashboardContent() {
             {/* 4. TABLES SECTION */}
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
               {/* Recent Issues Table */}
-              <div className="p-6 rounded-2xl bg-zinc-900/35 border border-zinc-800/80 backdrop-blur-sm space-y-4">
-                <h3 className="text-sm font-bold text-white uppercase tracking-wider">Recent Issues</h3>
+              <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm space-y-4">
+                <h3 className="text-sm font-bold uppercase tracking-wider">{t("authority.recentIssues")}</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-zinc-900 text-zinc-500 font-bold uppercase tracking-wider">
-                        <th className="pb-3">Title</th>
-                        <th className="pb-3">Category</th>
-                        <th className="pb-3">Severity</th>
-                        <th className="pb-3">Status</th>
-                        <th className="pb-3">Priority</th>
-                        <th className="pb-3">Assigned Crew</th>
+                      <tr className="border-b border-white/5 text-500 font-bold uppercase tracking-wider">
+                        <th className="pb-3">{t("authority.titleCol")}</th>
+                        <th className="pb-3">{t("authority.categoryCol")}</th>
+                        <th className="pb-3">{t("authority.severityCol")}</th>
+                        <th className="pb-3">{t("authority.statusCol")}</th>
+                        <th className="pb-3">{t("authority.priorityCol")}</th>
+                        <th className="pb-3">{t("authority.assignedCrewCol")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-zinc-900/50">
                       {issuesData?.recentIssues.map((issue) => (
-                        <tr key={issue.id} className="hover:bg-zinc-900/20 transition-colors">
-                          <td className="py-3 font-semibold text-zinc-200">
+                        <tr key={issue.id} className="hover:bg-slate-900/60/20 transition-colors">
+                          <td className="py-3 font-semibold text-200">
                             <Link href={`/issues/${issue.id}`} className="hover:text-indigo-400 transition-colors">
                               {issue.title}
                             </Link>
                           </td>
-                          <td className="py-3 capitalize text-zinc-400">{issue.category.replace("_", " ")}</td>
+                          <td className="py-3 capitalize text-slate-400">{t("categories." + issue.category) || issue.category.replace("_", " ")}</td>
                           <td className="py-3">
                             <span className={`px-2 py-0.5 rounded text-[10px] font-bold border capitalize ${
                               issue.severity === "critical" 
@@ -595,16 +806,16 @@ function AuthorityDashboardContent() {
                                 ? "bg-amber-500/10 border-amber-500/20 text-amber-455"
                                 : "bg-emerald-500/10 border-emerald-500/20 text-emerald-455"
                             }`}>
-                              {issue.severity}
+                              {t("severities." + issue.severity) || issue.severity}
                             </span>
                           </td>
                           <td className="py-3">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-zinc-900 border border-zinc-800 text-zinc-400 uppercase tracking-wider">
-                              {issue.status}
+                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#0F172A] border border-white/5 text-indigo-400 uppercase tracking-wider">
+                              {t("issues." + issue.status) || issue.status}
                             </span>
                           </td>
                           <td className="py-3 font-mono font-bold text-indigo-400">{issue.priorityScore}</td>
-                          <td className="py-3 text-zinc-400">{issue.assignedTeam || <span className="text-zinc-600 italic">None</span>}</td>
+                          <td className="py-3 text-green-400">{issue.assignedTeam || <span className="text-red-650 italic">{t("details.noTeam")}</span>}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -613,39 +824,39 @@ function AuthorityDashboardContent() {
               </div>
 
               {/* Critical Pending Issues */}
-              <div className="p-6 rounded-2xl bg-zinc-900/35 border border-zinc-800/80 backdrop-blur-sm space-y-4">
-                <h3 className="text-sm font-bold text-rose-400 uppercase tracking-wider">Critical Pending Issues</h3>
+              <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm space-y-4">
+                <h3 className="text-sm font-bold text-rose-400 uppercase tracking-wider">{t("authority.criticalPendingTitle")}</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-zinc-900 text-zinc-500 font-bold uppercase tracking-wider">
-                        <th className="pb-3">Title</th>
-                        <th className="pb-3">Severity</th>
-                        <th className="pb-3">Priority Score</th>
-                        <th className="pb-3">Time Pending</th>
+                      <tr className="border-b border-white/5 text-500 font-bold uppercase tracking-wider">
+                        <th className="pb-3">{t("authority.titleCol")}</th>
+                        <th className="pb-3">{t("authority.severityCol")}</th>
+                        <th className="pb-3">{t("authority.priorityCol")}</th>
+                        <th className="pb-3">{t("authority.timePendingCol")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-zinc-900/50">
                       {issuesData?.criticalIssuesList.map((crit) => (
-                        <tr key={crit.id} className="hover:bg-zinc-900/20 transition-colors">
-                          <td className="py-3 font-semibold text-zinc-200">
+                        <tr key={crit.id} className="hover:bg-slate-900/60/20 transition-colors">
+                          <td className="py-3 font-semibold text-200">
                             <Link href={`/issues/${crit.id}`} className="hover:text-rose-400 transition-colors">
                               {crit.title}
                             </Link>
                           </td>
                           <td className="py-3">
                             <span className="px-2 py-0.5 rounded text-[10px] font-bold border border-rose-500/30 text-rose-400 bg-rose-500/10 uppercase">
-                              {crit.severity}
+                              {t("severities." + crit.severity) || crit.severity}
                             </span>
                           </td>
                           <td className="py-3 font-mono font-bold text-rose-400">{crit.priority}</td>
-                          <td className="py-3 text-zinc-450 font-mono">{crit.timePending}</td>
+                          <td className="py-3 text-green-400 font-mono">{crit.timePending}</td>
                         </tr>
                       ))}
                       {issuesData?.criticalIssuesList.length === 0 && (
                         <tr>
-                          <td colSpan={4} className="py-8 text-center text-zinc-500 italic">
-                            No critical issues currently pending!
+                          <td colSpan={4} className="py-8 text-center text-slate-500 italic">
+                            {t("authority.noCriticalPending")}
                           </td>
                         </tr>
                       )}
@@ -657,24 +868,24 @@ function AuthorityDashboardContent() {
 
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
               {/* Repair Team Performance Leaderboard */}
-              <div className="p-6 rounded-2xl bg-zinc-900/35 border border-zinc-800/80 backdrop-blur-sm space-y-4">
-                <h3 className="text-sm font-bold text-white uppercase tracking-wider">Top Repair Teams</h3>
+              <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm space-y-4">
+                <h3 className="text-sm font-bold uppercase tracking-wider">{t("authority.topTeams")}</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-zinc-900 text-zinc-500 font-bold uppercase tracking-wider">
-                        <th className="pb-3">Team Name</th>
-                        <th className="pb-3">Completed Repairs</th>
-                        <th className="pb-3">Avg Resolution Time</th>
-                        <th className="pb-3">Current Workload</th>
+                      <tr className="border-b border-white/5 text-500 font-bold uppercase tracking-wider">
+                        <th className="pb-3">{t("authority.assignedCrewCol")}</th>
+                        <th className="pb-3">{t("authority.completedRepairsCol")}</th>
+                        <th className="pb-3">{t("authority.avgResolutionTimeCol")}</th>
+                        <th className="pb-3">{t("authority.currentWorkloadCol")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-zinc-900/50">
                       {repairsData?.repairTeamPerformance.map((team, idx) => (
-                        <tr key={idx} className="hover:bg-zinc-900/20 transition-colors">
-                          <td className="py-3 font-semibold text-zinc-200">{team.teamName}</td>
-                          <td className="py-3 font-mono text-zinc-400">{team.completedRepairs}</td>
-                          <td className="py-3 font-mono text-zinc-450">
+                        <tr key={idx} className="hover:bg-slate-900/60/20 transition-colors">
+                          <td className="py-3 font-semibold text-200">{team.teamName}</td>
+                          <td className="py-3 font-mono text-400">{team.completedRepairs}</td>
+                          <td className="py-3 font-mono text-400">
                             {team.averageResolutionTimeHours > 0 
                               ? `${team.averageResolutionTimeHours.toFixed(1)}h` 
                               : "N/A"}
@@ -687,7 +898,7 @@ function AuthorityDashboardContent() {
                                 ? "bg-amber-500/10 border-amber-500/20 text-amber-455"
                                 : "bg-emerald-500/10 border-emerald-500/20 text-emerald-455"
                             }`}>
-                              {team.currentWorkload} active tasks
+                              {team.currentWorkload} {t("authority.activeTasks") || "active tasks"}
                             </span>
                           </td>
                         </tr>
@@ -698,27 +909,27 @@ function AuthorityDashboardContent() {
               </div>
 
               {/* Recent Activities */}
-              <div className="p-6 rounded-2xl bg-zinc-900/35 border border-zinc-800/80 backdrop-blur-sm space-y-4">
-                <h3 className="text-sm font-bold text-white uppercase tracking-wider">Recent Activity Log</h3>
+              <div className="p-6 rounded-2xl glass-panel backdrop-blur-sm space-y-4">
+                <h3 className="text-sm font-bold uppercase tracking-wider">{t("authority.recentActivity")}</h3>
                 <div className="overflow-x-auto max-h-[300px] pr-2">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-zinc-900 text-zinc-500 font-bold uppercase tracking-wider">
-                        <th className="pb-3">Timestamp</th>
-                        <th className="pb-3">Event</th>
-                        <th className="pb-3">User</th>
-                        <th className="pb-3">Issue</th>
+                      <tr className="border-b border-white/5 text-500 font-bold uppercase tracking-wider">
+                        <th className="pb-3">{t("authority.timestampCol")}</th>
+                        <th className="pb-3">{t("authority.eventCol")}</th>
+                        <th className="pb-3">{t("authority.userCol")}</th>
+                        <th className="pb-3">{t("authority.issueCol")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-zinc-900/50">
                       {repairsData?.recentActivities.map((act, idx) => (
-                        <tr key={idx} className="hover:bg-zinc-900/20 transition-colors">
-                          <td className="py-2.5 font-mono text-zinc-500 text-[10px]">
+                        <tr key={idx} className="hover:bg-slate-900/60/20 transition-colors">
+                          <td className="py-2.5 font-mono text-slate-500 text-[10px]">
                             {new Date(act.timestamp).toLocaleString()}
                           </td>
-                          <td className="py-2.5 text-zinc-300 font-medium">{act.event}</td>
-                          <td className="py-2.5 text-zinc-450">{act.user}</td>
-                          <td className="py-2.5 text-zinc-400 italic line-clamp-1 max-w-[200px]" title={act.issue}>
+                          <td className="py-2.5 text-300 font-medium">{act.event}</td>
+                          <td className="py-2.5 text-400">{act.user}</td>
+                          <td className="py-2.5 text-400 italic line-clamp-1 max-w-[200px]" title={act.issue}>
                             {act.issue}
                           </td>
                         </tr>
@@ -730,12 +941,6 @@ function AuthorityDashboardContent() {
             </div>
           </>
         )}
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-zinc-900 bg-zinc-950 py-6 text-center text-xs text-zinc-650">
-        &copy; {new Date().getFullYear()} Community Hero Command Console • Authority Hub
-      </footer>
     </div>
   );
 }

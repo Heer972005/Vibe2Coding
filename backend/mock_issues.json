@@ -1,277 +1,68 @@
 {
-  "1629f53b-dcde-47b2-9022-e617ddf667df": {
-    "id": "1629f53b-dcde-47b2-9022-e617ddf667df",
-    "title": "Large pothole in Sector 2",
-    "description": "Deep pothole that causes cars to swerve and poses safety hazard.",
-    "category": "pothole",
-    "severity": "high",
-    "status": "reported",
-    "reportedBy": "citizen-uid",
-    "location": {
-      "lat": null,
-      "lng": null,
-      "address": "123 Sector 2 Main Rd"
-    },
-    "mediaUrls": [
-      "https://images.unsplash.com/photo-1515162305285-0293e4767cc2?w=800&auto=format&fit=crop&q=60"
-    ],
-    "verificationScore": 0,
-    "priorityScore": 0,
-    "supportedBy": [],
-    "votes": 0,
-    "updates": [],
-    "reportedAt": "2026-06-29T07:39:58.404024"
-  },
-  "8614840f-e263-4ede-850a-039e954d35ea": {
-    "id": "8614840f-e263-4ede-850a-039e954d35ea",
-    "title": "Uncollected garbage dump",
-    "description": "Garbage has been piling up for a week causing foul smell.",
-    "category": "garbage",
-    "severity": "medium",
-    "status": "reported",
-    "reportedBy": "citizen-uid",
-    "location": {
-      "lat": null,
-      "lng": null,
-      "address": "Lane 4 Sector 3 corner"
-    },
-    "mediaUrls": [
-      "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=800&auto=format&fit=crop&q=60"
-    ],
-    "verificationScore": 0,
-    "priorityScore": 0,
-    "supportedBy": [],
-    "votes": 0,
-    "updates": [],
-    "reportedAt": "2026-06-29T07:41:08.017813"
-  },
-  "2e371d0d-f3d5-48fd-ae28-426d388c5363": {
-    "id": "2e371d0d-f3d5-48fd-ae28-426d388c5363",
-    "title": "Burst water pipe updated",
-    "description": "Water is gushing out of the pipe flooding the roadway.",
+  "cf6e7471-7493-47fe-984b-2a7710ff11c4": {
+    "id": "cf6e7471-7493-47fe-984b-2a7710ff11c4",
+    "title": "Water leakage main line",
+    "description": "Clean water wasting from underground pipe leak",
     "category": "water_leakage",
-    "severity": "high",
-    "status": "reported",
-    "reportedBy": "citizen-uid",
-    "location": {
-      "lat": null,
-      "lng": null,
-      "address": "5th Avenue near Metro station"
-    },
-    "mediaUrls": [
-      "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&auto=format&fit=crop&q=60"
-    ],
-    "verificationScore": 0,
-    "priorityScore": 0,
-    "supportedBy": [],
-    "votes": 0,
-    "updates": [],
-    "reportedAt": "2026-06-29T07:42:33.871189"
-  },
-  "8cbb82b5-f237-4a0c-b66e-1eeda12dd1b1": {
-    "id": "8cbb82b5-f237-4a0c-b66e-1eeda12dd1b1",
-    "title": "Fallen oak tree blocking lane",
-    "description": "A large oak tree fell during last nights storm blocking one lane.",
-    "category": "fallen_tree",
-    "severity": "high",
-    "status": "reported",
-    "reportedBy": "citizen-uid",
-    "location": {
-      "lat": null,
-      "lng": null,
-      "address": "Boulevard Street lane 2"
-    },
-    "mediaUrls": [
-      "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=800&auto=format&fit=crop&q=60"
-    ],
-    "verificationScore": 0,
-    "priorityScore": 0,
-    "supportedBy": [],
-    "votes": 0,
-    "updates": [],
-    "reportedAt": "2026-06-29T07:45:42.087758"
-  },
-  "fc587a87-e503-48e7-b488-ac31b4e4cd83": {
-    "id": "fc587a87-e503-48e7-b488-ac31b4e4cd83",
-    "title": "Large Pothole near Center",
-    "description": "A very large pothole that blocks traffic.",
-    "category": "pothole",
     "severity": "medium",
     "status": "resolved",
     "reportedBy": "citizen-uid",
     "location": {
-      "lat": 12.9716,
-      "lng": 77.5946,
-      "address": "Center Street"
+      "lat": 12.972,
+      "lng": 77.595,
+      "address": "4th block, MG road"
     },
     "mediaUrls": [
-      "http://mock-paths.com/before.jpg",
-      "http://mock-paths.com/after.jpg"
+      "http://example.com/after.jpg"
     ],
-    "verificationScore": 0,
-    "priorityScore": 20.0,
-    "supportedBy": [],
-    "votes": 0,
+    "verificationScore": 5,
+    "priorityScore": 23.5,
+    "supportedBy": [
+      "repair-team-1"
+    ],
+    "votes": 1,
     "updates": [
       {
-        "id": "6f8fc700-9563-408d-a0d4-d306dafceebb",
+        "id": "a27b2474-0ff4-45b6-8d0e-e0f667159ed6",
         "updateText": "Issue assigned to Alpha Repair Crew.",
         "status": "assigned",
         "userId": "authority-uid",
         "userName": "Test Authority",
-        "createdAt": "2026-06-29T09:15:55.172405"
+        "createdAt": "2026-06-30T10:16:52.729031"
       },
       {
-        "id": "ec208f02-b8e1-4995-b8ff-b92487356aa3",
+        "id": "7f8afb09-a43e-4516-8705-46da0fb91e13",
         "updateText": "Assignment accepted by Alpha Repair Crew.",
         "status": "assigned",
         "userId": "repair-team-1",
         "userName": "Alpha Repair Crew",
-        "createdAt": "2026-06-29T09:15:55.275879"
+        "createdAt": "2026-06-30T10:16:52.746703"
       },
       {
-        "id": "068dd912-e04c-4294-b87b-a57c7759e53d",
-        "updateText": "Repair crew started repair works.",
+        "id": "ab9498b8-8796-43c5-8dd2-19eef398829c",
+        "updateText": "Repair progress update: Arrived at site, starting excavation",
         "status": "in_progress",
         "userId": "repair-team-1",
         "userName": "Alpha Repair Crew",
-        "createdAt": "2026-06-29T09:15:55.349223"
+        "createdAt": "2026-06-30T10:16:52.767364"
       },
       {
-        "id": "4fc50bd1-2ed0-4b58-8b74-6e2aded8a4bf",
-        "updateText": "Repair completed. Notes: Pothole filled with concrete.",
+        "id": "98773e5d-f909-4048-a2a0-f43a8bc7c09c",
+        "updateText": "Repair completed. Notes: Leak sealed",
         "status": "resolved",
         "userId": "repair-team-1",
         "userName": "Alpha Repair Crew",
-        "createdAt": "2026-06-29T09:15:55.395368"
+        "createdAt": "2026-06-30T10:16:52.807628"
       }
     ],
-    "reportedAt": "2026-06-29T09:15:55.050090",
+    "reportedAt": "2026-06-30T10:16:52.679080",
     "assignedTeamId": "repair-team-1",
     "assignedTeamName": "Alpha Repair Crew",
     "repairStatus": "completed",
-    "repairId": "d202fa2a-ae7f-4fca-86fd-1e8e2a3da93a"
+    "repairId": "b015aae4-eb16-4440-81ae-c1974ae9a5f9"
   },
-  "8300ab2c-389d-4ba2-8cae-c553807785a8": {
-    "id": "8300ab2c-389d-4ba2-8cae-c553807785a8",
-    "title": "Streetlight failure near Beta",
-    "description": "Entire street is dark.",
-    "category": "streetlight_failure",
-    "severity": "high",
-    "status": "reported",
-    "reportedBy": "citizen-uid",
-    "location": {
-      "lat": 12.961,
-      "lng": 77.584,
-      "address": "South Avenue"
-    },
-    "mediaUrls": [],
-    "verificationScore": 0,
-    "priorityScore": 30.0,
-    "supportedBy": [],
-    "votes": 0,
-    "updates": [
-      {
-        "id": "91ba8dc8-aec5-4386-a5ee-769e31a3bfe1",
-        "updateText": "Issue assigned to Beta Repair Crew.",
-        "status": "assigned",
-        "userId": "authority-uid",
-        "userName": "Test Authority",
-        "createdAt": "2026-06-29T09:15:55.196394"
-      },
-      {
-        "id": "98583dda-0974-4f8c-b4ad-072c7d35a5f1",
-        "updateText": "Assignment rejected by Beta Repair Crew. Issue returned to reported status.",
-        "status": "reported",
-        "userId": "repair-team-2",
-        "userName": "Beta Repair Crew",
-        "createdAt": "2026-06-29T09:15:55.312961"
-      }
-    ],
-    "reportedAt": "2026-06-29T09:15:55.061896",
-    "assignedTeamId": null,
-    "assignedTeamName": null,
-    "repairStatus": "rejected",
-    "repairId": null
-  },
-  "b0aa4ad9-c52c-467e-86a7-34fdbca8aff0": {
-    "id": "b0aa4ad9-c52c-467e-86a7-34fdbca8aff0",
-    "title": "Garbage dump accumulation",
-    "description": "Garbage piles near market.",
-    "category": "garbage",
-    "severity": "low",
-    "status": "assigned",
-    "reportedBy": "citizen-uid",
-    "location": {
-      "lat": 12.982,
-      "lng": 77.605,
-      "address": "North Bypass"
-    },
-    "mediaUrls": [],
-    "verificationScore": 0,
-    "priorityScore": 10.0,
-    "supportedBy": [],
-    "votes": 0,
-    "updates": [
-      {
-        "id": "712e746d-0b5b-46ce-b017-8daf52083f72",
-        "updateText": "Issue assigned to Gamma Repair Crew.",
-        "status": "assigned",
-        "userId": "authority-uid",
-        "userName": "Test Authority",
-        "createdAt": "2026-06-29T09:15:55.230330"
-      }
-    ],
-    "reportedAt": "2026-06-29T09:15:55.092266",
-    "assignedTeamId": "repair-team-3",
-    "assignedTeamName": "Gamma Repair Crew",
-    "repairStatus": "pending",
-    "repairId": "160685a9-575f-45a1-8991-7708d1ad0379"
-  },
-  "37a1a774-fe31-4ceb-92ca-ae0c23a2eba7": {
-    "id": "37a1a774-fe31-4ceb-92ca-ae0c23a2eba7",
-    "title": "Severely damaged road surface",
-    "description": "Cars are getting damaged.",
-    "category": "damaged_road",
-    "severity": "critical",
-    "status": "reported",
-    "reportedBy": "citizen-uid",
-    "location": {
-      "lat": 12.99,
-      "lng": 77.61,
-      "address": "Highway 45"
-    },
-    "mediaUrls": [],
-    "verificationScore": 0,
-    "priorityScore": 40.0,
-    "supportedBy": [],
-    "votes": 0,
-    "updates": [],
-    "reportedAt": "2026-06-29T09:15:55.115295"
-  },
-  "65a19da8-4880-4097-bcb1-1ff72d72409f": {
-    "id": "65a19da8-4880-4097-bcb1-1ff72d72409f",
-    "title": "Water pipeline burst",
-    "description": "Clean drinking water wasted on road.",
-    "category": "water_leakage",
-    "severity": "critical",
-    "status": "reported",
-    "reportedBy": "citizen-uid",
-    "location": {
-      "lat": 12.955,
-      "lng": 77.575,
-      "address": "Pipeline Lane"
-    },
-    "mediaUrls": [],
-    "verificationScore": 0,
-    "priorityScore": 40.0,
-    "supportedBy": [],
-    "votes": 0,
-    "updates": [],
-    "reportedAt": "2026-06-29T09:15:55.139128"
-  },
-  "93a4ccd8-ab29-4884-a5e9-eb4a7b530e05": {
-    "id": "93a4ccd8-ab29-4884-a5e9-eb4a7b530e05",
+  "a8a808be-61e2-4dcb-a11c-d0693a94c219": {
+    "id": "a8a808be-61e2-4dcb-a11c-d0693a94c219",
     "title": "Broken street lamp near school",
     "description": "The street lamp at 5th St is completely broken and poses safety risks.",
     "category": "streetlight_failure",
@@ -292,129 +83,224 @@
     "votes": 1,
     "updates": [
       {
-        "id": "b3d77dc3-26ae-44b2-a290-daabd645a55e",
+        "id": "ac42d352-2e8a-43aa-98e2-0b7ae1f0115e",
         "updateText": "Repair crew has been dispatched to look at the street lamp.",
         "status": "in_progress",
         "userId": "repair-uid",
         "userName": "Test Repair Team",
-        "createdAt": "2026-06-29T09:16:07.973595"
+        "createdAt": "2026-06-30T10:16:52.946459"
       }
     ],
-    "reportedAt": "2026-06-29T09:16:07.895235"
+    "reportedAt": "2026-06-30T10:16:52.827706"
   },
-  "f1bcad99-dab4-4bad-bf05-45ac6b8e23ba": {
-    "id": "f1bcad99-dab4-4bad-bf05-45ac6b8e23ba",
-    "title": "Large pothole in Sector 2",
-    "description": "Deep pothole causing vehicles to swerve. Located near Main Rd.",
+  "de355bf1-40ad-4c66-bd43-c869e0b32aac": {
+    "id": "de355bf1-40ad-4c66-bd43-c869e0b32aac",
+    "title": "fgfgsd",
+    "description": "ewrwewefefwefe",
     "category": "pothole",
-    "severity": "high",
+    "severity": "critical",
     "status": "reported",
     "reportedBy": "citizen-uid",
     "location": {
       "lat": 23.0225,
       "lng": 72.5714,
-      "address": "123 Sector 2 Main Rd, Ahmedabad, Gujarat, India"
+      "address": "Ahmedabad, Gujarat, India"
     },
     "mediaUrls": [
-      "https://images.unsplash.com/photo-1515162305285-0293e4767cc2?w=800"
-    ],
-    "verificationScore": 0,
-    "priorityScore": 30.0,
-    "supportedBy": [],
-    "votes": 0,
-    "updates": [],
-    "reportedAt": "2026-06-29T09:20:16.214146"
-  },
-  "2866dd80-6a4a-4eea-bdbe-e7042e20c529": {
-    "id": "2866dd80-6a4a-4eea-bdbe-e7042e20c529",
-    "title": "Uncollected garbage dump",
-    "description": "Large garbage dump blocking pedestrian sidewalk and attracting pests.",
-    "category": "garbage",
-    "severity": "medium",
-    "status": "reported",
-    "reportedBy": "citizen-uid",
-    "location": {
-      "lat": 23.03,
-      "lng": 72.58,
-      "address": "Lane 4 Sector 3 corner, Ahmedabad, Gujarat, India"
-    },
-    "mediaUrls": [
-      "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=800"
-    ],
-    "verificationScore": 0,
-    "priorityScore": 20.0,
-    "supportedBy": [],
-    "votes": 0,
-    "updates": [],
-    "reportedAt": "2026-06-29T09:20:16.231247"
-  },
-  "32f5e9cd-2ddb-49b9-a019-0a0bed07ba46": {
-    "id": "32f5e9cd-2ddb-49b9-a019-0a0bed07ba46",
-    "title": "Burst water main pipe",
-    "description": "Water leaking rapidly and flooding the street. Immediate action required.",
-    "category": "water_leakage",
-    "severity": "critical",
-    "status": "reported",
-    "reportedBy": "citizen-uid",
-    "location": {
-      "lat": 23.015,
-      "lng": 72.56,
-      "address": "5th Avenue near Metro station, Ahmedabad, Gujarat, India"
-    },
-    "mediaUrls": [
-      "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800"
+      "blob:http://localhost:3001/e0cf6004-9ce7-4563-bb13-d3b100530da0",
+      "https://images.unsplash.com/photo-1515162305285-0293e4767cc2?w=800&auto=format&fit=crop&q=60"
     ],
     "verificationScore": 0,
     "priorityScore": 40.0,
     "supportedBy": [],
     "votes": 0,
     "updates": [],
-    "reportedAt": "2026-06-29T09:20:16.250981"
+    "reportedAt": "2026-06-30T10:39:50.857430"
   },
-  "ea5ef422-150a-49d7-b7e4-986d9adfad3e": {
-    "id": "ea5ef422-150a-49d7-b7e4-986d9adfad3e",
-    "title": "Streetlights not working",
-    "description": "Entire lane is in complete darkness at night, posing safety hazard.",
+  "f0623f99-53eb-44f3-b91f-701f3a0312e1": {
+    "id": "f0623f99-53eb-44f3-b91f-701f3a0312e1",
+    "title": "Severe pothole on Main St",
+    "description": "Very large pothole, cars are swerving to avoid it. High safety hazard.",
+    "category": "pothole",
+    "severity": "medium",
+    "status": "resolved",
+    "reportedBy": "citizen-uid",
+    "location": {
+      "lat": 12.9716,
+      "lng": 77.5946,
+      "address": "123 Main St"
+    },
+    "mediaUrls": [
+      "http://mockimages.com/before_pothole.jpg",
+      "http://mockimages.com/after_pothole.jpg"
+    ],
+    "verificationScore": 10,
+    "priorityScore": 27.0,
+    "supportedBy": [
+      "repair-team-2",
+      "repair-team-3"
+    ],
+    "votes": 2,
+    "updates": [
+      {
+        "id": "75d3e1d8-3605-4c66-9f45-9e98a37e046b",
+        "updateText": "Issue assigned to Test Repair Team.",
+        "status": "assigned",
+        "userId": "authority-uid",
+        "userName": "Test Authority",
+        "createdAt": "2026-06-30T15:00:14.544657"
+      },
+      {
+        "id": "fa9468f5-27df-4b35-908e-3c1bd6942652",
+        "updateText": "Assignment accepted by Test Repair Team.",
+        "status": "assigned",
+        "userId": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-30T15:00:14.679764"
+      },
+      {
+        "id": "27c8ca5b-a247-4cac-a711-55e4470bc54f",
+        "updateText": "Assignment rejected by Test Repair Team. Issue returned to reported status.",
+        "status": "reported",
+        "userId": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-30T15:00:14.728730"
+      },
+      {
+        "id": "53bc32e0-4a51-4b52-a689-f54be056cd08",
+        "updateText": "Issue assigned to Test Repair Team.",
+        "status": "assigned",
+        "userId": "authority-uid",
+        "userName": "Test Authority",
+        "createdAt": "2026-06-30T15:00:14.760695"
+      },
+      {
+        "id": "66ee1450-3bc8-4e04-a70a-d67c7afc7cfb",
+        "updateText": "Assignment accepted by Test Repair Team.",
+        "status": "assigned",
+        "userId": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-30T15:00:14.804621"
+      },
+      {
+        "id": "214e56dc-cf7f-497a-9993-9a4caf14fe53",
+        "updateText": "Repair crew started repair works.",
+        "status": "in_progress",
+        "userId": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-30T15:00:14.837427"
+      },
+      {
+        "id": "169d3fd7-fc8d-4fbc-9fce-ef871a41e7a8",
+        "updateText": "Repair progress update: Day 1: Dispatched crew to site and cordoned off safety zone.",
+        "status": "in_progress",
+        "userId": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-30T15:00:14.909188"
+      },
+      {
+        "id": "307f531c-d251-49aa-a587-6d0f7d45ea8f",
+        "updateText": "Repair progress update: Day 2: Excavated damaged subgrade road surface.",
+        "status": "in_progress",
+        "userId": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-30T15:00:14.946895"
+      },
+      {
+        "id": "628a2350-114c-4655-8fcc-bb92f83b786e",
+        "updateText": "Repair progress update: Day 3: Poured new asphalt and compacted surface.",
+        "status": "in_progress",
+        "userId": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-30T15:00:14.984376"
+      },
+      {
+        "id": "31cd523f-67bb-4e9e-80a9-31a0ceb39dd0",
+        "updateText": "Repair completed. Notes: Pothole fully repaired and road reopened to traffic.",
+        "status": "resolved",
+        "userId": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-30T15:00:15.050610"
+      }
+    ],
+    "reportedAt": "2026-06-30T15:00:14.294153",
+    "assignedTeamId": "repair-uid",
+    "assignedTeamName": "Test Repair Team",
+    "repairStatus": "completed",
+    "repairId": "d3b9be7d-7eb4-4a68-8a49-4284d65c2e66",
+    "verificationResult": {
+      "status": "fixed",
+      "feedback": "Before and after images show clear evidence of successful repair completion.",
+      "confidence": 0.92,
+      "verifiedAt": "2026-06-30T15:00:15.115265"
+    }
+  },
+  "285aafa5-d3ad-48f6-bfa4-8f4b68a82952": {
+    "id": "285aafa5-d3ad-48f6-bfa4-8f4b68a82952",
+    "title": "Broken streetlight at Junction",
+    "description": "The streetlight is completely dead, intersection is pitch black at night.",
     "category": "streetlight_failure",
-    "severity": "low",
-    "status": "reported",
-    "reportedBy": "citizen-uid",
-    "location": {
-      "lat": 23.04,
-      "lng": 72.59,
-      "address": "Park Road Sectors 1-2, Ahmedabad, Gujarat, India"
-    },
-    "mediaUrls": [
-      "https://images.unsplash.com/photo-1517059224940-d4af9eec41b7?w=800"
-    ],
-    "verificationScore": 0,
-    "priorityScore": 10.0,
-    "supportedBy": [],
-    "votes": 0,
-    "updates": [],
-    "reportedAt": "2026-06-29T09:20:16.274529"
-  },
-  "0f095a61-5963-48f6-a297-351a888e0311": {
-    "id": "0f095a61-5963-48f6-a297-351a888e0311",
-    "title": "Fallen oak tree blocking lane",
-    "description": "Large oak tree branch fell down during storm and is blocking the lane.",
-    "category": "fallen_tree",
     "severity": "high",
-    "status": "reported",
+    "status": "assigned",
     "reportedBy": "citizen-uid",
     "location": {
-      "lat": 23.05,
-      "lng": 72.6,
-      "address": "Boulevard Street lane 2, Ahmedabad, Gujarat, India"
+      "lat": 12.961,
+      "lng": 77.584,
+      "address": "South Junction"
     },
-    "mediaUrls": [
-      "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=800"
-    ],
+    "mediaUrls": [],
     "verificationScore": 0,
     "priorityScore": 30.0,
     "supportedBy": [],
     "votes": 0,
-    "updates": [],
-    "reportedAt": "2026-06-29T09:20:16.298430"
+    "updates": [
+      {
+        "id": "ace31530-355b-49f5-9ffb-568514115773",
+        "updateText": "Issue assigned to Beta Repair Crew.",
+        "status": "assigned",
+        "userId": "authority-uid",
+        "userName": "Test Authority",
+        "createdAt": "2026-06-30T15:00:14.593870"
+      }
+    ],
+    "reportedAt": "2026-06-30T15:00:14.315327",
+    "assignedTeamId": "repair-team-2",
+    "assignedTeamName": "Beta Repair Crew",
+    "repairStatus": "pending",
+    "repairId": "d12e721f-4bf2-4c01-907b-22104dd63f07"
+  },
+  "22c89778-5ec0-4c3c-a5e0-fe552729d0cd": {
+    "id": "22c89778-5ec0-4c3c-a5e0-fe552729d0cd",
+    "title": "Uncollected garbage pile",
+    "description": "Large garbage pile accumulating near the market gate. Emitting foul smell.",
+    "category": "garbage",
+    "severity": "low",
+    "status": "assigned",
+    "reportedBy": "citizen-uid",
+    "location": {
+      "lat": 12.982,
+      "lng": 77.605,
+      "address": "Market Bypass"
+    },
+    "mediaUrls": [],
+    "verificationScore": 0,
+    "priorityScore": 10.0,
+    "supportedBy": [],
+    "votes": 0,
+    "updates": [
+      {
+        "id": "8554a796-a11a-475b-9ed4-81b7500b5eea",
+        "updateText": "Issue assigned to Gamma Repair Crew.",
+        "status": "assigned",
+        "userId": "authority-uid",
+        "userName": "Test Authority",
+        "createdAt": "2026-06-30T15:00:14.628861"
+      }
+    ],
+    "reportedAt": "2026-06-30T15:00:14.344609",
+    "assignedTeamId": "repair-team-3",
+    "assignedTeamName": "Gamma Repair Crew",
+    "repairStatus": "pending",
+    "repairId": "7e3e87e5-4e2d-45da-ae39-0c15a3f5216f"
   }
 }

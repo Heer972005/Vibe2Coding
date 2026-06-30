@@ -5,9 +5,12 @@
       "email": "citizen@test.com",
       "displayName": "Test Citizen",
       "role": "citizen",
-      "createdAt": "2026-06-29T09:16:07.664640",
-      "reputationPoints": 0,
-      "badges": []
+      "createdAt": "2026-06-30T14:59:50.958787",
+      "reputationPoints": 31,
+      "badges": [
+        "Community Starter",
+        "Issue Spotter"
+      ]
     },
     "repair-uid": {
       "uid": "repair-uid",
@@ -24,17 +27,19 @@
         "lat": 12.9716,
         "lng": 77.5946
       },
-      "createdAt": "2026-06-29T09:16:07.664656",
-      "reputationPoints": 0,
-      "badges": []
+      "createdAt": "2026-06-30T14:59:50.958787",
+      "reputationPoints": 25,
+      "badges": [
+        "Community Starter"
+      ]
     },
     "authority-uid": {
       "uid": "authority-uid",
       "email": "authority@test.com",
       "displayName": "Test Authority",
       "role": "authority",
-      "createdAt": "2026-06-29T09:16:07.664653",
-      "reputationPoints": 0,
+      "createdAt": "2026-06-30T14:59:50.958787",
+      "reputationPoints": 5,
       "badges": []
     },
     "mock-uid-ba976668": {
@@ -60,7 +65,7 @@
         "lat": 12.9716,
         "lng": 77.5946
       },
-      "createdAt": "2026-06-29T09:16:07.664660",
+      "createdAt": "2026-06-30T14:59:50.958787",
       "reputationPoints": 0,
       "badges": []
     },
@@ -78,8 +83,8 @@
         "lat": 12.9616,
         "lng": 77.5846
       },
-      "createdAt": "2026-06-29T09:16:07.664664",
-      "reputationPoints": 0,
+      "createdAt": "2026-06-30T14:59:50.958787",
+      "reputationPoints": 2,
       "badges": []
     },
     "repair-team-3": {
@@ -97,7 +102,79 @@
         "lat": 12.9816,
         "lng": 77.6046
       },
-      "createdAt": "2026-06-29T09:16:07.664667",
+      "createdAt": "2026-06-30T14:59:50.958787",
+      "reputationPoints": 4,
+      "badges": []
+    },
+    "mock-uid-4eb5687a": {
+      "uid": "mock-uid-4eb5687a",
+      "email": "test_citizen_1782810224@test.com",
+      "displayName": "New Registered Citizen",
+      "role": "citizen",
+      "createdAt": "2026-06-30T09:03:45.000111",
+      "reputationPoints": 0,
+      "badges": []
+    },
+    "mock-uid-10635ec9": {
+      "uid": "mock-uid-10635ec9",
+      "email": "test_citizen_1782810249@test.com",
+      "displayName": "New Registered Citizen",
+      "role": "citizen",
+      "createdAt": "2026-06-30T09:04:09.897334",
+      "reputationPoints": 0,
+      "badges": []
+    },
+    "mock-uid-4039902a": {
+      "uid": "mock-uid-4039902a",
+      "email": "test_citizen_1782810268@test.com",
+      "displayName": "New Registered Citizen",
+      "role": "citizen",
+      "createdAt": "2026-06-30T09:04:28.621467",
+      "reputationPoints": 0,
+      "badges": []
+    },
+    "mock-uid-57af5875": {
+      "uid": "mock-uid-57af5875",
+      "email": "test_citizen_1782810283@test.com",
+      "displayName": "New Registered Citizen",
+      "role": "citizen",
+      "createdAt": "2026-06-30T09:04:43.664906",
+      "reputationPoints": 0,
+      "badges": []
+    },
+    "mock-uid-606d7655": {
+      "uid": "mock-uid-606d7655",
+      "email": "test_citizen_1782810296@test.com",
+      "displayName": "New Registered Citizen",
+      "role": "citizen",
+      "createdAt": "2026-06-30T09:04:56.250652",
+      "reputationPoints": 0,
+      "badges": []
+    },
+    "mock-uid-56ef6401": {
+      "uid": "mock-uid-56ef6401",
+      "email": "test_citizen_1782811008@test.com",
+      "displayName": "New Registered Citizen",
+      "role": "citizen",
+      "createdAt": "2026-06-30T09:16:48.833237",
+      "reputationPoints": 0,
+      "badges": []
+    },
+    "other-citizen-uid": {
+      "uid": "other-citizen-uid",
+      "email": "othercitizen@test.com",
+      "displayName": "Other Citizen",
+      "role": "citizen",
+      "createdAt": "2026-06-30T10:16:52.971801",
+      "reputationPoints": 0,
+      "badges": []
+    },
+    "mock-uid-e90f700d": {
+      "uid": "mock-uid-e90f700d",
+      "email": "test_citizen_1782831614@test.com",
+      "displayName": "New Registered Citizen",
+      "role": "citizen",
+      "createdAt": "2026-06-30T15:00:14.273431",
       "reputationPoints": 0,
       "badges": []
     }

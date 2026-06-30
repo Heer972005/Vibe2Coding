@@ -1,7 +1,11 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException, status
-from app.services.ai_service import analyze_image
+from pydantic import BaseModel
+from app.services.ai_service import analyze_image, analyze_voice_transcript
 
 router = APIRouter(prefix="/api/ai", tags=["AI"])
+
+class VoiceAnalysisRequest(BaseModel):
+    transcript: str
 
 @router.post("/analyze")
 async def analyze_civic_issue(image: UploadFile = File(...)):
@@ -28,4 +32,20 @@ async def analyze_civic_issue(image: UploadFile = File(...)):
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Image analysis failed: {str(e)}"
+        )
+
+@router.post("/analyze-voice")
+async def analyze_voice(request: VoiceAnalysisRequest):
+    if not request.transcript.strip():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Transcript cannot be empty."
+        )
+    try:
+        result = analyze_voice_transcript(request.transcript)
+        return result
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Voice analysis failed: {str(e)}"
         )

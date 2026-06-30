@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 from app.db import IS_MOCK_MODE, get_db, get_issues_db, get_repairs_db
 from app.auth.dependencies import get_current_user, require_role
 from app.services.assignment_service import auto_assign_repair_team
+from app.gamification import award_reputation_points
 
 logger = logging.getLogger("uvicorn")
 router = APIRouter(prefix="/api", tags=["Repairs"])
@@ -22,6 +23,11 @@ class StartRepairPayload(BaseModel):
 class CompleteRepairPayload(BaseModel):
     afterImage: Optional[str] = None
     notes: Optional[str] = ""
+
+class ProgressUpdatePayload(BaseModel):
+    updateText: str = Field(..., min_length=3, max_length=500)
+    status: Optional[str] = None
+    imageUrl: Optional[str] = None
 
 # Helper to update repair workload
 def update_user_workload(uid: str, delta: int):
@@ -473,6 +479,7 @@ async def complete_repair_task(
     else:
         repairs_db.collection("repairs").document(id).set(repair)
         
+    award_reputation_points(current_user["uid"], 25)
     return repair
 
 @router.get("/repair-tasks", response_model=List[Dict[str, Any]])
@@ -654,10 +661,143 @@ async def verify_repair_task(
                 except Exception:
                     pass
 
+    award_reputation_points(current_user["uid"], 5)
     return {
         "status": result["status"],
         "feedback": result["feedback"],
         "confidence": result["confidence"]
     }
+
+
+@router.post("/repairs/{id}/progress", response_model=Dict[str, Any])
+async def add_repair_progress(
+    id: str,
+    payload: ProgressUpdatePayload,
+    current_user: Dict[str, Any] = Depends(get_current_user)
+):
+    """
+    Adds a progress update / timeline milestone to a repair task.
+    Restricted: Only the assigned repair team or an authority officer can post progress.
+    """
+    repairs_db = get_repairs_db()
+    issues_db = get_issues_db()
+    
+    # 1. Fetch repair
+    repair = None
+    if IS_MOCK_MODE:
+        repair = repairs_db.get_repair(id)
+    else:
+        try:
+            doc = repairs_db.collection("repairs").document(id).get()
+            repair = doc.to_dict() if doc.exists else None
+        except Exception as e:
+            raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
+            
+    if not repair:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Repair task '{id}' not found.")
+        
+    # 2. Guard: authority or assigned team only
+    user_role = current_user.get("role")
+    if user_role not in ["authority"] and repair.get("assignedTeamId") != current_user["uid"]:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Access denied. Only the assigned repair team or an authority officer can add progress updates."
+        )
+        
+    # 3. Create progress record
+    progress_item = {
+        "id": str(uuid.uuid4()),
+        "updateText": payload.updateText,
+        "status": payload.status or repair.get("status", "in_progress"),
+        "imageUrl": payload.imageUrl,
+        "updatedBy": current_user["uid"],
+        "userName": current_user.get("displayName") or "Repair Crew",
+        "createdAt": datetime.utcnow().isoformat()
+    }
+    
+    progress = repair.get("progress", [])
+    progress.append(progress_item)
+    repair["progress"] = progress
+    
+    # Optionally update repair task status if a new valid status was provided
+    if payload.status:
+        repair["status"] = payload.status
+        
+    # 4. Save repair task
+    if IS_MOCK_MODE:
+        repairs_db.save_repair(id, repair)
+    else:
+        try:
+            repairs_db.collection("repairs").document(id).set(repair)
+        except Exception as e:
+            raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
+            
+    # 5. Also sync to linked issue updates timeline
+    issue_id = repair.get("issueId")
+    if issue_id:
+        issue = None
+        if IS_MOCK_MODE:
+            issue = issues_db.get_issue(issue_id)
+        else:
+            try:
+                doc = issues_db.collection("issues").document(issue_id).get()
+                issue = doc.to_dict() if doc.exists else None
+            except Exception:
+                pass
+                
+        if issue:
+            updates = issue.get("updates", [])
+            updates.append({
+                "id": progress_item["id"],
+                "updateText": f"Repair progress update: {payload.updateText}",
+                "status": payload.status or issue.get("status", "in_progress"),
+                "userId": current_user["uid"],
+                "userName": current_user.get("displayName") or "Repair Crew",
+                "createdAt": progress_item["createdAt"]
+            })
+            issue["updates"] = updates
+            if payload.status:
+                issue["repairStatus"] = payload.status
+                if payload.status == "completed":
+                    issue["status"] = "resolved"
+                    issue["repairStatus"] = "completed"
+                elif payload.status == "in_progress":
+                    issue["status"] = "in_progress"
+                    
+            if IS_MOCK_MODE:
+                issues_db.save_issue(issue_id, issue)
+            else:
+                try:
+                    issues_db.collection("issues").document(issue_id).set(issue)
+                except Exception:
+                    pass
+                    
+    return progress_item
+
+@router.get("/repairs/{id}/progress", response_model=List[Dict[str, Any]])
+async def get_repair_progress(
+    id: str,
+    current_user: Dict[str, Any] = Depends(get_current_user)
+):
+    """
+    Retrieves the timeline progress updates for a repair task.
+    """
+    repairs_db = get_repairs_db()
+    
+    # Fetch repair
+    repair = None
+    if IS_MOCK_MODE:
+        repair = repairs_db.get_repair(id)
+    else:
+        try:
+            doc = repairs_db.collection("repairs").document(id).get()
+            repair = doc.to_dict() if doc.exists else None
+        except Exception as e:
+            raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
+            
+    if not repair:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Repair task '{id}' not found.")
+        
+    return repair.get("progress", [])
 
 

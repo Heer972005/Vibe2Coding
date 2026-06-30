@@ -172,3 +172,145 @@ def analyze_image(image_bytes: bytes, mime_type: str, filename: Optional[str] = 
                 "isSos": False,
                 "confidence": 0.93
             }
+
+def analyze_voice_transcript(transcript: str) -> dict:
+    api_key = os.getenv("GEMINI_API_KEY")
+    
+    is_mock = not api_key or api_key.strip() == "" or "your_gemini_api_key" in api_key.lower()
+    
+    if not is_mock:
+        try:
+            prompt = (
+                f"Analyze the following user's voice transcript reporting a civic issue:\n\n"
+                f"\"{transcript}\"\n\n"
+                "Return ONLY valid JSON:\n\n"
+                "{\n"
+                "\"title\":\"\",\n"
+                "\"description\":\"\",\n"
+                "\"category\":\"\",\n"
+                "\"severity\":\"\",\n"
+                "\"isSos\":false,\n"
+                "\"confidence\":0\n"
+                "}\n\n"
+                "Valid categories: pothole, garbage, water_leakage, streetlight_failure, damaged_road, fallen_tree, public_hazard.\n"
+                "Valid severities: low, medium, high, critical."
+            )
+            
+            payload = {
+                "contents": [
+                    {
+                        "parts": [
+                            {"text": prompt}
+                        ]
+                    }
+                ]
+            }
+            
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
+            headers = {"Content-Type": "application/json"}
+            
+            logger.info("Sending voice transcript analysis request to Gemini API...")
+            response = requests.post(url, headers=headers, json=payload, timeout=15)
+            response.raise_for_status()
+            
+            result = response.json()
+            text = result["candidates"][0]["content"]["parts"][0]["text"].strip()
+            
+            if text.startswith("```"):
+                lines = text.split("\n")
+                if lines[0].startswith("```"):
+                    lines = lines[1:]
+                if lines[-1].startswith("```"):
+                    lines = lines[:-1]
+                text = "\n".join(lines).strip()
+            
+            parsed = json.loads(text)
+            
+            category = parsed.get("category", "public_hazard")
+            if category not in SUPPORTED_CATEGORIES:
+                category = "public_hazard"
+                
+            severity = parsed.get("severity", "medium")
+            if severity not in VALID_SEVERITIES:
+                severity = "medium"
+                
+            return {
+                "title": parsed.get("title", "Voice Issue Report"),
+                "description": parsed.get("description", transcript),
+                "category": category,
+                "severity": severity,
+                "isSos": bool(parsed.get("isSos", False)),
+                "confidence": float(parsed.get("confidence", 0.90))
+            }
+            
+        except Exception as e:
+            logger.error(f"Gemini voice analysis failed: {e}. Falling back to MOCK mode.")
+            is_mock = True
+
+    if is_mock:
+        logger.info("Running voice transcript analysis in MOCK mode...")
+        text_lower = transcript.lower()
+        
+        if "pothole" in text_lower or "pit" in text_lower or "hole" in text_lower:
+            return {
+                "title": "Road Pothole reported by voice",
+                "description": transcript,
+                "category": "pothole",
+                "severity": "high",
+                "isSos": False,
+                "confidence": 0.92
+            }
+        elif "garbage" in text_lower or "trash" in text_lower or "waste" in text_lower or "dump" in text_lower:
+            return {
+                "title": "Garbage accumulation reported by voice",
+                "description": transcript,
+                "category": "garbage",
+                "severity": "medium",
+                "isSos": False,
+                "confidence": 0.89
+            }
+        elif "water" in text_lower or "leak" in text_lower or "pipe" in text_lower or "flood" in text_lower:
+            return {
+                "title": "Water leakage reported by voice",
+                "description": transcript,
+                "category": "water_leakage",
+                "severity": "critical",
+                "isSos": True,
+                "confidence": 0.94
+            }
+        elif "light" in text_lower or "dark" in text_lower or "bulb" in text_lower or "street" in text_lower:
+            return {
+                "title": "Streetlight failure reported by voice",
+                "description": transcript,
+                "category": "streetlight_failure",
+                "severity": "low",
+                "isSos": False,
+                "confidence": 0.88
+            }
+        elif "tree" in text_lower or "branch" in text_lower or "fall" in text_lower:
+            return {
+                "title": "Fallen tree block reported by voice",
+                "description": transcript,
+                "category": "fallen_tree",
+                "severity": "high",
+                "isSos": False,
+                "confidence": 0.90
+            }
+        elif "road" in text_lower or "crack" in text_lower or "damage" in text_lower:
+            return {
+                "title": "Damaged road reported by voice",
+                "description": transcript,
+                "category": "damaged_road",
+                "severity": "medium",
+                "isSos": False,
+                "confidence": 0.87
+            }
+        else:
+            return {
+                "title": "Voice Civic Issue Report",
+                "description": transcript,
+                "category": "public_hazard",
+                "severity": "medium",
+                "isSos": False,
+                "confidence": 0.85
+            }

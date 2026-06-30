@@ -230,7 +230,97 @@ def test_repairs_and_assignment_flow():
     assert issue_obj["verificationResult"]["status"] == "fixed"
     print("AI Verification Sync: Verified on issue and repair stores.")
 
+def test_gamification_and_progress_workflow():
+    _clear_test_state()
+    # 1. Get initial citizen details
+    headers_citizen = {"Authorization": "Bearer mock-token:citizen-uid"}
+    headers_team1 = {"Authorization": "Bearer mock-token:repair-team-1"}
+    headers_authority = {"Authorization": "Bearer mock-token:authority-uid"}
+    
+    res_me = client.get("/api/me", headers=headers_citizen)
+    assert res_me.status_code == 200
+    user_me = res_me.json()
+    initial_points = user_me.get("reputationPoints", 0)
+    
+    # 2. Citizen reports an issue (+10 pts)
+    issue_payload = {
+        "title": "Water leakage main line",
+        "description": "Clean water wasting from underground pipe leak",
+        "category": "water_leakage",
+        "severity": "medium",
+        "location": {
+            "lat": 12.972,
+            "lng": 77.595,
+            "address": "4th block, MG road"
+        }
+    }
+    res_create = client.post("/api/issues", json=issue_payload, headers=headers_citizen)
+    assert res_create.status_code == 201
+    issue_id = res_create.json()["id"]
+    
+    # Verify citizen points went up by 10
+    res_me2 = client.get("/api/me", headers=headers_citizen)
+    assert res_me2.json()["reputationPoints"] == initial_points + 10
+    
+    # 3. Another user supports the issue (+2 pts)
+    res_me_team_initial = client.get("/api/me", headers=headers_team1)
+    assert res_me_team_initial.status_code == 200
+    initial_team_points = res_me_team_initial.json().get("reputationPoints", 0)
+
+    res_support = client.post(f"/api/issues/{issue_id}/support", headers=headers_team1)
+    assert res_support.status_code == 200
+    
+    # Verify repair-team-1 points went up by 2
+    res_me_team = client.get("/api/me", headers=headers_team1)
+    assert res_me_team.json()["reputationPoints"] == initial_team_points + 2
+    
+    # 4. Authority user assigns repair team 1 to the issue
+    res_assign = client.post(
+        f"/api/issues/{issue_id}/assign",
+        json={"assignedTeamId": "repair-team-1"},
+        headers=headers_authority
+    )
+    assert res_assign.status_code == 200
+    repair_id = res_assign.json()["repair"]["id"]
+    
+    # 5. Repair team 1 accepts task
+    res_accept = client.post(f"/api/repairs/{repair_id}/accept", headers=headers_team1)
+    assert res_accept.status_code == 200
+    
+    # 6. Repair team 1 adds progress updates
+    progress_payload = {
+        "updateText": "Arrived at site, starting excavation",
+        "status": "in_progress"
+    }
+    res_progress = client.post(f"/api/repairs/{repair_id}/progress", json=progress_payload, headers=headers_team1)
+    assert res_progress.status_code == 200
+    progress_data = res_progress.json()
+    assert progress_data["updateText"] == "Arrived at site, starting excavation"
+    assert progress_data["status"] == "in_progress"
+    
+    # 7. Get progress list
+    res_get_progress = client.get(f"/api/repairs/{repair_id}/progress", headers=headers_citizen)
+    assert res_get_progress.status_code == 200
+    progress_list = res_get_progress.json()
+    assert len(progress_list) == 1
+    assert progress_list[0]["updateText"] == "Arrived at site, starting excavation"
+    
+    # 8. Complete repair (+25 pts)
+    res_complete = client.post(
+        f"/api/repairs/{repair_id}/complete",
+        json={"afterImage": "http://example.com/after.jpg", "notes": "Leak sealed"},
+        headers=headers_team1
+    )
+    assert res_complete.status_code == 200
+    
+    # Verify repair-team-1 points went up by 25
+    res_me_team2 = client.get("/api/me", headers=headers_team1)
+    assert res_me_team2.json()["reputationPoints"] == initial_team_points + 27
+    assert "Community Starter" in res_me_team2.json()["badges"]
+    print("Gamification and progress workflow test passed successfully!")
+
 if __name__ == "__main__":
     print("Running Repairs & Assignment Integration Tests...")
     test_repairs_and_assignment_flow()
+    test_gamification_and_progress_workflow()
     print("All Repairs & Assignment tests completed successfully!")

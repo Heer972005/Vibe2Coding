@@ -1,38 +1,108 @@
 {
-  "d202fa2a-ae7f-4fca-86fd-1e8e2a3da93a": {
-    "id": "d202fa2a-ae7f-4fca-86fd-1e8e2a3da93a",
-    "issueId": "fc587a87-e503-48e7-b488-ac31b4e4cd83",
+  "b015aae4-eb16-4440-81ae-c1974ae9a5f9": {
+    "id": "b015aae4-eb16-4440-81ae-c1974ae9a5f9",
+    "issueId": "cf6e7471-7493-47fe-984b-2a7710ff11c4",
     "assignedTeamId": "repair-team-1",
-    "assignedAt": "2026-06-29T09:15:55.172369",
-    "acceptedAt": "2026-06-29T09:15:55.261012",
-    "completedAt": "2026-06-29T09:15:55.379650",
+    "assignedAt": "2026-06-30T10:16:52.729031",
+    "acceptedAt": "2026-06-30T10:16:52.743529",
+    "completedAt": "2026-06-30T10:16:52.796646",
     "status": "completed",
-    "beforeImage": "http://mock-paths.com/before.jpg",
-    "afterImage": "http://mock-paths.com/after.jpg",
-    "notes": "Pothole filled with concrete."
+    "beforeImage": null,
+    "afterImage": "http://example.com/after.jpg",
+    "notes": "Leak sealed",
+    "progress": [
+      {
+        "id": "ab9498b8-8796-43c5-8dd2-19eef398829c",
+        "updateText": "Arrived at site, starting excavation",
+        "status": "in_progress",
+        "imageUrl": null,
+        "updatedBy": "repair-team-1",
+        "userName": "Alpha Repair Crew",
+        "createdAt": "2026-06-30T10:16:52.767364"
+      }
+    ]
   },
-  "e68dc414-e268-4fc7-9de0-2a20b4c4cea0": {
-    "id": "e68dc414-e268-4fc7-9de0-2a20b4c4cea0",
-    "issueId": "8300ab2c-389d-4ba2-8cae-c553807785a8",
-    "assignedTeamId": "repair-team-2",
-    "assignedAt": "2026-06-29T09:15:55.196374",
-    "acceptedAt": null,
+  "f476c7af-0c4e-4075-80aa-f3599041bf0d": {
+    "id": "f476c7af-0c4e-4075-80aa-f3599041bf0d",
+    "issueId": "f0623f99-53eb-44f3-b91f-701f3a0312e1",
+    "assignedTeamId": "repair-uid",
+    "assignedAt": "2026-06-30T15:00:14.544657",
+    "acceptedAt": "2026-06-30T15:00:14.659700",
     "completedAt": null,
     "status": "rejected",
     "beforeImage": null,
     "afterImage": null,
     "notes": ""
   },
-  "160685a9-575f-45a1-8991-7708d1ad0379": {
-    "id": "160685a9-575f-45a1-8991-7708d1ad0379",
-    "issueId": "b0aa4ad9-c52c-467e-86a7-34fdbca8aff0",
-    "assignedTeamId": "repair-team-3",
-    "assignedAt": "2026-06-29T09:15:55.230300",
+  "d12e721f-4bf2-4c01-907b-22104dd63f07": {
+    "id": "d12e721f-4bf2-4c01-907b-22104dd63f07",
+    "issueId": "285aafa5-d3ad-48f6-bfa4-8f4b68a82952",
+    "assignedTeamId": "repair-team-2",
+    "assignedAt": "2026-06-30T15:00:14.591991",
     "acceptedAt": null,
     "completedAt": null,
     "status": "pending",
     "beforeImage": null,
     "afterImage": null,
     "notes": ""
+  },
+  "7e3e87e5-4e2d-45da-ae39-0c15a3f5216f": {
+    "id": "7e3e87e5-4e2d-45da-ae39-0c15a3f5216f",
+    "issueId": "22c89778-5ec0-4c3c-a5e0-fe552729d0cd",
+    "assignedTeamId": "repair-team-3",
+    "assignedAt": "2026-06-30T15:00:14.628861",
+    "acceptedAt": null,
+    "completedAt": null,
+    "status": "pending",
+    "beforeImage": null,
+    "afterImage": null,
+    "notes": ""
+  },
+  "d3b9be7d-7eb4-4a68-8a49-4284d65c2e66": {
+    "id": "d3b9be7d-7eb4-4a68-8a49-4284d65c2e66",
+    "issueId": "f0623f99-53eb-44f3-b91f-701f3a0312e1",
+    "assignedTeamId": "repair-uid",
+    "assignedAt": "2026-06-30T15:00:14.760695",
+    "acceptedAt": "2026-06-30T15:00:14.788167",
+    "completedAt": "2026-06-30T15:00:15.031926",
+    "status": "completed",
+    "beforeImage": "http://mockimages.com/before_pothole.jpg",
+    "afterImage": "http://mockimages.com/after_pothole.jpg",
+    "notes": "Pothole fully repaired and road reopened to traffic.",
+    "progress": [
+      {
+        "id": "169d3fd7-fc8d-4fbc-9fce-ef871a41e7a8",
+        "updateText": "Day 1: Dispatched crew to site and cordoned off safety zone.",
+        "status": "in_progress",
+        "imageUrl": "http://mockimages.com/progress_day1.jpg",
+        "updatedBy": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-30T15:00:14.909188"
+      },
+      {
+        "id": "307f531c-d251-49aa-a587-6d0f7d45ea8f",
+        "updateText": "Day 2: Excavated damaged subgrade road surface.",
+        "status": "in_progress",
+        "imageUrl": "http://mockimages.com/progress_day2.jpg",
+        "updatedBy": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-30T15:00:14.946895"
+      },
+      {
+        "id": "628a2350-114c-4655-8fcc-bb92f83b786e",
+        "updateText": "Day 3: Poured new asphalt and compacted surface.",
+        "status": "in_progress",
+        "imageUrl": "http://mockimages.com/progress_day3.jpg",
+        "updatedBy": "repair-uid",
+        "userName": "Test Repair Team",
+        "createdAt": "2026-06-30T15:00:14.984376"
+      }
+    ],
+    "verificationResult": {
+      "status": "fixed",
+      "feedback": "Before and after images show clear evidence of successful repair completion.",
+      "confidence": 0.92,
+      "verifiedAt": "2026-06-30T15:00:15.115265"
+    }
   }
 }

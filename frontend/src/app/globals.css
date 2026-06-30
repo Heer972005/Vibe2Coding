@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #5B8DEF;
+  --color-secondary: #8AB6F9;
+  --color-accent: #A8D8FF;
+  --color-success: #6FCF97;
+  --color-danger: #EB5757;
+  --color-warning: #F2C94C;
+  --color-critical: #FF6B6B;
+  
+  --color-lavender: #C7B8FF;
+  --color-mint: #B7F0D7;
+  --color-peach: #FFD6B0;
+  --color-sky: #D8ECFF;
+
+  --color-bg-page: #F3F7FC;
+  --color-bg-secondary: #EEF4FA;
+  --color-bg-sidebar: #ECF3FF;
+  --color-bg-card: #FFFFFF;
+  --color-bg-card-hover: #F8FBFF;
+  --color-border-theme: #DCE7F5;
+  --color-text-primary: #1E293B;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #F3F7FC;
+  --foreground: #1E293B;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #F3F7FC 0%, #EEF4FA 100%);
+  color: #1E293B;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+/* Soft Shadow Card styles to replace heavy glassmorphism */
+.glass-panel {
+  background: #FFFFFF;
+  border: 1px solid #DCE7F5;
+  box-shadow: 0 4px 12px 0 rgba(91, 141, 239, 0.02), 0 8px 24px 0 rgba(91, 141, 239, 0.04);
+  border-radius: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  background: #F8FBFF;
+  border-color: rgba(91, 141, 239, 0.25);
+  box-shadow: 0 12px 32px 0 rgba(91, 141, 239, 0.08);
+}
+
+.glass-input {
+  background: #FFFFFF;
+  border: 1px solid #DCE7F5;
+  color: #1E293B;
+  transition: all 0.2s ease-in-out;
+}
+
+.glass-input:focus {
+  border-color: #5B8DEF;
+  box-shadow: 0 0 0 2px rgba(91, 141, 239, 0.15);
+  outline: none;
+}
+
+.text-gradient-primary {
+  background: linear-gradient(135deg, #5B8DEF 0%, #8AB6F9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(135deg, #8AB6F9 0%, #A8D8FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Scrollbar for SaaS feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F3F7FC;
+}
+::-webkit-scrollbar-thumb {
+  background: #DCE7F5;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5B8DEF;
 }

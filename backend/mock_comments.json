@@ -6,5 +6,181 @@
     "userName": "Test Citizen",
     "content": "This is a dangerous street lamp failure.",
     "createdAt": "2026-06-29T09:16:07.956061"
+  },
+  {
+    "id": "9563cf60-f9b4-4e45-af4e-be69bb362c37",
+    "issueId": "566421e2-6513-4738-bc04-18e885125c20",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-29T09:49:13.723748"
+  },
+  {
+    "id": "042c833d-7de4-49c6-929a-ee4e11c8f561",
+    "issueId": "3d5750e0-e794-4a8f-9e2b-2a810047dffd",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-29T09:50:06.031747"
+  },
+  {
+    "id": "254bed8f-2fbb-48c1-a4af-c6fc2041cbb0",
+    "issueId": "72bd1663-004b-4ffb-b108-34b1db9bbd0d",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-29T10:06:15.644257"
+  },
+  {
+    "id": "7d7d0b9f-d102-4437-afb4-737f49d5f79c",
+    "issueId": "e3347472-96f0-42a6-8108-9b246bea71f1",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-29T13:58:29.317968"
+  },
+  {
+    "id": "69fe9de3-6bbe-48c9-a039-cc1044ce371d",
+    "issueId": "3ff42837-c3d2-4bd0-8c96-86de6aa799e1",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-29T14:11:09.993318"
+  },
+  {
+    "id": "bb2ac2fc-1bf7-4b31-b842-6003d1f9c71e",
+    "issueId": "5a8a4c50-0ae0-4801-a9cc-8b75c780b1a0",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-29T15:15:51.990129"
+  },
+  {
+    "id": "505e5fb9-92fd-46fe-8f3c-ea5e34914c57",
+    "issueId": "838b14c9-8aa4-41a7-9338-306ba2274038",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-29T15:28:28.860872"
+  },
+  {
+    "id": "4238e2a9-ecac-41ff-9c59-318015d5364a",
+    "issueId": "1e38d312-b533-4f5d-92f0-8cff81e79783",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-30T03:25:29.827382"
+  },
+  {
+    "id": "361b561b-63b7-4469-954f-b41fd3ad033c",
+    "issueId": "c19acc5f-62f5-496c-a5b4-ee23d363e83f",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-30T05:00:05.273731"
+  },
+  {
+    "id": "5d598eb5-8510-444c-9a8d-6f1daf6d62c5",
+    "issueId": "54595582-5938-46e6-9bf7-57e04cd02134",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-30T05:00:33.691103"
+  },
+  {
+    "id": "9e569ba7-19fd-4a6e-a32f-08c2834d2356",
+    "issueId": "1820f105-c015-4494-91c8-e8100c27dbb9",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-30T05:00:55.086293"
+  },
+  {
+    "id": "9aa22b98-ec01-4662-b2a6-0b8c2a8e65d4",
+    "issueId": "5f0ed726-10db-4886-a886-7cef4cef23b9",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-30T08:35:30.323866"
+  },
+  {
+    "id": "b7793f0e-9ef3-4253-8330-84d62541a236",
+    "issueId": "6b270e8b-e627-4326-829b-6ab53b8e85ac",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-30T08:57:03.853305"
+  },
+  {
+    "id": "93978996-4c99-413a-a8d8-38bffe335a7e",
+    "issueId": "b19e1d06-4318-4876-93e2-e5c447414e0f",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is dangerous for bike riders!",
+    "createdAt": "2026-06-30T09:03:45.239018"
+  },
+  {
+    "id": "c8e114c3-a159-4944-af84-e582e6248609",
+    "issueId": "875beb38-6876-49ae-99d6-5197286b58ed",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is dangerous for bike riders!",
+    "createdAt": "2026-06-30T09:04:10.209852"
+  },
+  {
+    "id": "93765522-9b53-40de-99d5-2db06cf6f15a",
+    "issueId": "3a26aaaa-926e-4382-8a31-dea34cf4cfed",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is dangerous for bike riders!",
+    "createdAt": "2026-06-30T09:04:28.899398"
+  },
+  {
+    "id": "d0835617-c8c9-466e-8b45-951306a8c078",
+    "issueId": "783ce28d-5b9a-4565-b63e-e2f93b7c0b49",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is dangerous for bike riders!",
+    "createdAt": "2026-06-30T09:04:44.031309"
+  },
+  {
+    "id": "3edb1d8a-0744-4ac0-ad8b-1a788fb33d1e",
+    "issueId": "831827cf-bf3b-449d-8a8e-31914d3d915c",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is dangerous for bike riders!",
+    "createdAt": "2026-06-30T09:04:56.572865"
+  },
+  {
+    "id": "58c27a03-96b9-4de0-b825-b6b4f33de8b5",
+    "issueId": "74b490c7-69ea-465f-a29d-1e9dc8b2de84",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is dangerous for bike riders!",
+    "createdAt": "2026-06-30T09:16:49.120911"
+  },
+  {
+    "id": "f38f70bb-47d8-41ab-802d-7dd2ad46ea83",
+    "issueId": "24127c5d-9e98-4c83-b563-02703ba3fa30",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-30T10:13:10.373354"
+  },
+  {
+    "id": "45d6e0a3-add9-4bd1-a039-a3f4c231435e",
+    "issueId": "a8a808be-61e2-4dcb-a11c-d0693a94c219",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is a dangerous street lamp failure.",
+    "createdAt": "2026-06-30T10:16:52.919393"
+  },
+  {
+    "id": "a6b153a2-5e04-4155-bb51-48403655cfeb",
+    "issueId": "f0623f99-53eb-44f3-b91f-701f3a0312e1",
+    "userId": "citizen-uid",
+    "userName": "Test Citizen",
+    "content": "This is dangerous for bike riders!",
+    "createdAt": "2026-06-30T15:00:14.507891"
   }
 ]

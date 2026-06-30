@@ -127,7 +127,57 @@ def test_community_verification_and_priority_engine():
     assert issue_removed["votes"] == 1
     assert "repair-uid" not in issue_removed["supportedBy"]
 
+def test_issue_deletion_rbac():
+    # Setup headers
+    headers_citizen1 = {"Authorization": "Bearer mock-token:citizen-uid"}
+    headers_citizen2 = {"Authorization": "Bearer mock-token:other-citizen-uid"}
+    headers_repair = {"Authorization": "Bearer mock-token:repair-uid"}
+    headers_authority = {"Authorization": "Bearer mock-token:authority-uid"}
+
+    # Register other-citizen-uid so it exists in mock DB
+    reg_response = client.post("/api/auth/register", json={
+        "email": "othercitizen@test.com",
+        "displayName": "Other Citizen",
+        "role": "citizen",
+        "uid": "other-citizen-uid"
+    })
+    assert reg_response.status_code == 200
+
+    # 1. Citizen 1 creates an issue
+    payload = {
+        "title": "Pothole to be deleted",
+        "description": "Temp pothole for deletion testing.",
+        "category": "pothole",
+        "severity": "low",
+        "location": {"address": "Temp Road", "lat": 12.9, "lng": 77.5}
+    }
+    response = client.post("/api/issues", json=payload, headers=headers_citizen1)
+    assert response.status_code == 201
+    issue_id = response.json()["id"]
+
+    # 2. Repair Team tries to delete (should fail)
+    response_del_repair = client.delete(f"/api/issues/{issue_id}", headers=headers_repair)
+    assert response_del_repair.status_code == 403
+
+    # 3. Citizen 2 tries to delete (should fail)
+    response_del_cit2 = client.delete(f"/api/issues/{issue_id}", headers=headers_citizen2)
+    assert response_del_cit2.status_code == 403
+
+    # 4. Citizen 1 deletes own issue (should succeed)
+    response_del_cit1 = client.delete(f"/api/issues/{issue_id}", headers=headers_citizen1)
+    assert response_del_cit1.status_code == 200
+
+    # 5. Citizen 1 creates another issue
+    response_new = client.post("/api/issues", json=payload, headers=headers_citizen1)
+    assert response_new.status_code == 201
+    issue_id_new = response_new.json()["id"]
+
+    # 6. Authority deletes the issue (should succeed)
+    response_del_auth = client.delete(f"/api/issues/{issue_id_new}", headers=headers_authority)
+    assert response_del_auth.status_code == 200
+
 if __name__ == "__main__":
     print("Running verification and priority engine unit tests...")
     test_community_verification_and_priority_engine()
-    print("All verification & priority engine tests passed successfully!")
+    test_issue_deletion_rbac()
+    print("All verification, priority, and deletion RBAC tests passed successfully!")

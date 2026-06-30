@@ -51,6 +51,8 @@ async def get_me(current_user: Dict[str, Any] = Depends(get_current_user)):
         "email": current_user.get("email"),
         "displayName": current_user.get("displayName"),
         "role": current_user.get("role"),
+        "reputationPoints": current_user.get("reputationPoints", 0),
+        "badges": current_user.get("badges", []),
     }
 
 @app.post("/api/auth/register")
@@ -162,6 +164,7 @@ from app.issues import router as issues_router
 from app.ai import router as ai_router
 from app.repairs import router as repairs_router
 from app.analytics import router as analytics_router
+from app.predictive import router as predictive_router
 
 # Demo Role Protected Route
 @app.get("/api/admin-only")
@@ -172,5 +175,6 @@ app.include_router(issues_router)
 app.include_router(ai_router)
 app.include_router(repairs_router)
 app.include_router(analytics_router)
+app.include_router(predictive_router)
 
 

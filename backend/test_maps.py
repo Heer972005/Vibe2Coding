@@ -1,14 +1,14 @@
-import urllib.request
-import json
+from fastapi.testclient import TestClient
+from app.main import app
+
+client = TestClient(app)
 
 def run_tests():
     print("==================================================")
     print("COMMUNITY HERO AI - MAPS & GEOLOCATION API TEST")
     print("==================================================")
     
-    url = "http://127.0.0.1:8000/api/issues"
     headers = {
-        "Content-Type": "application/json",
         "Authorization": "Bearer mock-token:citizen-uid"
     }
 
@@ -79,33 +79,29 @@ def run_tests():
 
     for idx, iss in enumerate(issues_to_create, 1):
         print(f"\nCreating Issue {idx}: {iss['title']}...")
-        payload = json.dumps(iss).encode("utf-8")
-        req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
-        
         try:
-            with urllib.request.urlopen(req) as res:
-                response_data = json.loads(res.read().decode("utf-8"))
-                issue_id = response_data.get("id")
-                created_ids.append(issue_id)
-                print(f"-> SUCCESS! Created ID: {issue_id}")
-                print(f"   Coordinates saved: Lat: {response_data['location']['lat']}, Lng: {response_data['location']['lng']}")
+            res = client.post("/api/issues", json=iss, headers=headers)
+            assert res.status_code == 201 or res.status_code == 200
+            response_data = res.json()
+            issue_id = response_data.get("id")
+            created_ids.append(issue_id)
+            print(f"-> SUCCESS! Created ID: {issue_id}")
+            print(f"   Coordinates saved: Lat: {response_data['location']['lat']}, Lng: {response_data['location']['lng']}")
         except Exception as e:
             print(f"-> FAILED: {e}")
-            if hasattr(e, "read"):
-                print(e.read().decode("utf-8"))
             return
 
     # Query issues back to verify coordinate query returns correctly
     print("\nQuerying all issues via GET /api/issues...")
-    req_get = urllib.request.Request(url, headers=headers, method="GET")
     try:
-        with urllib.request.urlopen(req_get) as res:
-            all_issues = json.loads(res.read().decode("utf-8"))
-            geocoded_count = sum(
-                1 for i in all_issues if i.get("location", {}).get("lat") is not None
-            )
-            print(f"-> Successfully retrieved {len(all_issues)} issues.")
-            print(f"-> Geocoded issues count: {geocoded_count}")
+        res = client.get("/api/issues", headers=headers)
+        assert res.status_code == 200
+        all_issues = res.json()
+        geocoded_count = sum(
+            1 for i in all_issues if i.get("location", {}).get("lat") is not None
+        )
+        print(f"-> Successfully retrieved {len(all_issues)} issues.")
+        print(f"-> Geocoded issues count: {geocoded_count}")
     except Exception as e:
         print(f"-> FAILED to query issues: {e}")
 
